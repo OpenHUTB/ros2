@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="../../img/favicon.ico" rel="shortcut icon"/>
+<title>实现文档（全模块代码） - 模拟器的 ROS 文档</title>
+<link href="../../css/theme.css" rel="stylesheet"/>
+<link href="../../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<link href="../../extra.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "\u5b9e\u73b0\u6587\u6863\uff08\u5168\u6a21\u5757\u4ee3\u7801\uff09";
+        var mkdocs_page_input_path = "ground/mujoco_auto_parking.md";
+        var mkdocs_page_url = null;
+      </script>
+<!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../.."> 模拟器的 ROS 文档
+        </a><div role="search">
+<form action="../../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="搜索文档" title="Type search term here" type="text"/>
+</form>
+</div>
+</div>
+<div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<p class="caption"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../ubuntu_docs_setup/">Ubuntu 文档环境初始化</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../ubuntu20.04/">安装 ROS</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chap2/ros2_pubsub_py/">ROS2 话题发布订阅基础实验（talker/listener）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../ubuntu2004-local-llm-deploy/">自装ubuntu20.04本地大模型部署教程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chap2/mean_filter/">ROS 2 传感器数据均值滤波节点 (mean_filter)</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chap2/ros2_service_param_demo/">ROS2 服务与参数基础实验（uav_mode_node）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chap2/ros2_qos_compatibility_lab/">ROS 2 QoS 兼容性检查实验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chap2/fibonacci_action/">ROS 2 Action 斐波那契数列计算示例</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">ROS 教程</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter/chap1/chap1/">1. 认识 ROS</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter/chap1/turtlesim_teleop/">小海龟键盘遥控与 ROS 基础实验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal">2. ROS 基础 - ROS 基础</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap2/">章节首页</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chap2/ros1_message_time_sync/">ROS Noetic 多传感器话题时间同步</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chap2/ros1_parameter_sine_wave/">ROS Noetic 运行参数热更新（正弦信号）</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chap2/ros1_env_check/">ROS Noetic 环境自检与常见问题排查</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chap2/ros2_qos_demo/">ROS 2 QoS 服务质量：可靠性、历史深度与持久性</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter/chap3/">3. 机器人系统设计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal">4. 机器人仿真</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap4/">章节首页</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/urdf_car_modeling/">URDF 四轮小车建模与 RViz 显示</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal">5. 机器人感知</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap5/">章节首页</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chap5/fire_detect/">fire_detect 构建与 ament 资源索引</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../privacy_mask/">行人隐私脱敏视觉检测节点</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap5/lidar_obstacle_nn/">基于激光雷达扫描的神经网络障碍物分类</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap5/kalman_filter_tracking/">卡尔曼滤波：从带噪测距中估计位置与速度</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal">6. 机器人 SLAM 与自主导航</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap6/">章节首页</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap6/particle_filter_localization/">粒子滤波：一维蒙特卡洛定位（MCL）</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter/chap7/">7. 机械臂控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal">8. ROS 机器人综合应用</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap8/">章节首页</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../ant/">机器视觉多机器人蚁群编队</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/two_link_impedance_control/">二连杆机械臂笛卡尔阻抗力控</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/mujoco_two_dof_arm_square/">MuJoCo 双自由度机械臂画正方形</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/mujoco_arm_ik/">MuJoCo 二连杆机械臂 IK 画圆</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal">9. ROS 2</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap9/">章节首页</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap9/gazebo_camera_sim/">Gazebo 仿真相机与图像话题验证</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap9/rov_thruster_allocation_ls/">ROV 六自由度推力分配</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap9/uav_geofence_bypass/">无人机禁飞区膨胀绕行</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap9/uav_los_waypoint_guidance/">无人机 LOS 航点制导</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap9/pure_pursuit_reverse/">倒车纯追踪路径跟踪</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter/chap9/lidar_intensity_traversability/">激光雷达回波强度辅助可通行性</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter/turtlebot3_gazebo_control/">10. Turtlebot3 Gazebo键盘控制</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">人形机器人</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_kws_command/">人形机器人离线语音指令控制：端到端关键词识别（KWS）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/embodied_humanoid_control/">具身人形物理仿真与平衡行走控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/joint_friction_identification/">关节 Stribeck 摩擦辨识与前馈补偿</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_basics/">人形机器人基础</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_walk_nn/">人形机器人双足步行仿真、激光 SLAM 与神经网络导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_carry_payload_nn/">双臂搬运负载的神经网络平衡控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/bipedal_gait_zmp/">双足步态生成与 ZMP 稳定性</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/biped_cubic_spline_gait_switch/">基于三次样条插值的双足多步态平滑切换</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_keyboard_control/">人形机器人键盘运动控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/joint_traj_retime/">关节轨迹重定时：约束饱和下的最快时间缩放</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/panda_keyboard_control/">键盘操控仿真机械臂</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/g1_rgb_floor_patrol/">G1 RGB 地面分割巡检</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/hand_eye_calibration/">机械臂手眼标定仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_push_recovery/">人形机器人平衡控制与外力抗扰恢复</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_ppo_locomotion/">人形机器人 PPO 神经网络平衡控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_lidar_nn_perception/">人形机器人 2D 激光雷达 CNN 感知与避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/g1_rgb_velocity_patrol/">G1 图像速度巡检</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_local_planner_bench/">人形足迹下的局部避障算法对比</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_h1_walk/">人形机器人 H1/H1_2 神经网络行走控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/mujoco_hopper_demo/">MuJoCo单足弹跳机器人简单仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_joint_tools/">人形机器人关节轨迹录制与回放工具</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_stair_climb/">人形上下台阶步态仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/g1_gmapping_navigation/">G1 gmapping 室内建图导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/ros_topic_demo/">ROS虚拟机器人圆形轨迹rviz可视化示例</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../waypoint_publisher/">ROS2 Humble 路径点发布器</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/whole_body_ik/">人形机器人全身逆运动学与可操作性</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/g1_costnet_grid_planner/">G1 CostNet 栅格规划对照</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_reachability/">人形机器人双臂末端可达域分析</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_fall_protection/">人形机器人跌倒预判与保护性倒地</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_collision_boundary/">人形机器人 3D 碰撞体边界检测可视化</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/zmp_walk_planner/">简化双足步态动画演示</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_zmp_walking/">人形机器人轻量级 ZMP 步行控制基线</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_depth_pose_control/">人形机器人深度图姿态估计与平衡控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/joint_qos_latency_eval/">关节指令的 QoS 与时延影响评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_support_margin/">人形机器人支撑多边形与倾倒裕度核算</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_imu_attitude/">人形机器人 IMU 姿态解算：互补滤波与 Madgwick 对比</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_voice_command/">人形机器人离线语音指令控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_ars_phase_walk/">人形机器人神经网络行走控制：CPG 基线与学习路线可行性分析</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_newton_running/">人形机器人跑步牛顿第二定律理论计算与演示</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_g1_compliance/">人形机器人全身柔顺控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_mujoco_slam_nn_nav/">人形机器人 MuJoCo 建图导航与神经网络控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_stair_zmp_preview/">人形上下台阶步态仿真：ZMP 预瞄控制与台阶参数扫描</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/mujoco_hopper_slip_control/">MuJoCo单足弹跳机器人简单仿真：SLIP 模型与 Raibert 弹跳控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/humanoid_passage_width_sweep/">人形足迹下的局部避障算法对比：MPPI 与斥力法的窄通道宽度扫描</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../humanoid/cartpole_lqr/">倒立摆（Cart-Pole）的 LQR 最优平衡控制</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">四足机器人</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../quadruped_mujoco_rl/">MuJoCo 四足机器人运动控制与步态评估</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">肌肉骨骼人</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/musculoskeletal_basics/">肌肉骨骼人基础</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/msk_arm_nn/">肌肉骨骼人肌骨手臂仿真、工作空间建图与神经网络肌肉控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/mujoco_musculoskeletal_elbow_nn_control/">肌肉骨骼肘关节神经网络轨迹控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/msk_tendon_basics/">肌肉-肌腱串联弹性实验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/muscle_synergy_lab/">肌肉协同降维与恢复质量评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/msk_human_walking_teleop/">MuJoCo肌肉骨骼人键盘遥操作行走踢腿蹲起</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/msk_hand_teleop/">MuJoCo肌肉骨骼灵巧手遥操作与NN控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/msk_arm_reach/">MuJoCo双关节肌肉骨骼手臂到达控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/msk_arm_proprioception/">MuJoCo肌肉骨骼手臂本体感觉与串联弹性肌腱</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/muscle_joint_control/">肌肉驱动的关节控制与 Hill 肌肉模型</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/muscle_fatigue/">肌肉疲劳建模：持续收缩下的肌力衰减与恢复</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/msk_gripper/">肌肉驱动的夹爪抓取</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/muscle_leg_gait/">肌肉驱动的下肢关节与步态</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/knee_tracking/">膝关节肌肉骨骼仿真与轨迹跟踪</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/msk_muscle_ident/">给定黑箱关节轨迹，反推肌肉参数</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../musculoskeletal/muscle_force_distribution/">肌肉冗余系统的力分配：最小范数与加权最小二乘</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">机械臂操作</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../manipulation/pi0_mujoco_grasp/">MuJoCo 单臂抓取与 π0 推理接口复现（CPU 演示）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../two_link_arm_opensim_simulation/">二连杆机械臂 OpenSim 建模与 PD 控制仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../muscle_arm_ros2_bridge/">ROS2 话题桥接（二连杆机械臂肌肉骨骼仿真）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../muscle_arm_mujoco_simulation/">二连杆机械臂肌肉骨骼建模与 MuJoCo 仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../muscle_arm_cocontraction_simulation/">拮抗共激活分析（二连杆机械臂肌肉骨骼仿真）</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">地面载具</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../dubins_path/">Dubins 曲线轨迹生成与可视化</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rrt_path_planning/">RRT 快速随机扩展树路径规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../bezier_trajectory/">Bezier 曲线轨迹生成与可视化</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../apf_path_planning/">人工势场法路径规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter/chap1/turtle_waypoint_patrol/">小海龟多航点巡航与暂停恢复</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../offline_checks/">离线测试接入 GitHub Actions</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../encoder_quantization_velocity/">编码器量化误差与速度估计滤波对比</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../can_signal_decode/">CAN 报文信号解码与 CRC/计数器校验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../radar_ttc_fcw/">毫米波雷达目标跟踪与前碰撞预警</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros_conda_env_guide/">ROS与Conda环境排错指南</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_nn_scan_matching/">基于 1D CNN 的激光雷达 SLAM</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_pure_pursuit/">ROS2 差速机器人纯追踪路径跟踪与反应式避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal">手动控制</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../set_up_and_connect_to_carla/">MathWorks 示例</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../control/carla_manual_control/">Windows + Ubuntu 20.04 实测</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../diff_drive_astar_odom_nav/">基于里程计反馈与 A* 算法的差速底盘静态全局路径规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../vio_time_offset_estimation/">视觉-惯性时间偏移互相关估计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dyn_avoid_nn/">动态障碍物避让：激光雷达帧间差分与神经网络时机决策</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mnist_digit_control/">MNIST 手写数字视觉感知与机器人运动控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_spawn_objects/">生成对象</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../wall_clean_nn/">室内清扫车的沿墙清扫：激光雷达与神经网络贴墙跟随</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_keyboard_control/">地面载具物理仿真与键盘运动控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_yolo_avoidance/">CARLA+YOLOv8 目标检测感知与减速避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ackermann_control/">阿克曼控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_lane_keeping/lane_detection/">车道线检测（前视视觉）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_lane_keeping/lane_keeping_control/">车道保持控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_perception_control/">传感器感知与给定轨迹跟踪（神经网络版）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../r2d2_cruise/">R2D2小车 自动巡航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_lane_following/">语义分割车道线巡游与 PID 横向控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../r2d2_waypoint_cruise/">R2D2小车 航点巡航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../waypoint/">路径点发布器</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_mapping_navigation/">激光雷达建图与神经网络规划导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_slam_nav_sync/">MuJoCo 差速车建图与导航同步仿真（EKF-SLAM + 神经网络局部规划）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_lidar_obstacle_detection/">激光雷达点云 3D 目标检测与召回率评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ad_agent/">自动驾驶代理</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_end_to_end_nn/">端到端神经网络图像驾驶</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_pilotnet_ros/">Carla PilotNet 端到端控制（离线仿真演示）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ad_demo/">自动驾驶示例</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rostopic_cruise/">rostopic 手动驱动</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_benchmark_suite/">作业综合整合与性能评价</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros_scenario_runner/">ROS Scenario Runner</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_traffic_light/">交通信号灯识别与响应</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rviz_plugin/">RVIZ Carla 插件</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../fixed_point_stop/">定点停车</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../diff_drive_wall_following/">差速小车沿墙行驶</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../web_remote_car/">网页远程遥控小车</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_vehicle_aeb/">基于MuJoCo的AEB自动紧急制动仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_shooting/">打靶</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_traffic_sign_recognition/">交通标志识别（Windows 端脚本）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_parking_lot/">停车场场景生成</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reverse_parking_planner_pytest/">reverse_parking_planner 离线回归测试（pytest）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../yolov8_target_tracking/">YOLOv8 视觉感知目标跟随</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_ekf_localization/">ROS2 差速机器人 EKF 多传感器融合定位</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_astar_planner/">ROS2 差速机器人栅格 A* 全局路径规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_dwa_avoidance/">ROS2 差速机器人 A* 全局规划与 DWA 局部避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_tsr_ros/">交通标志识别 ROS 封装</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../vehicle_pygame_teleop/">车辆键盘遥操作与二维模拟</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_ttc_emergency_braking/">基于 TTC 的前向目标跟踪紧急制动</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ugv_cruise_pid/">地面车 PID 巡航速度跟踪仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_motor_sensor_recorder/">差速小车电机温度与电流观测记录</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../robot_tasks/teleop_control/">任务1 - 键盘控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../robot_tasks/sensor_perception/">任务2 - 模拟传感器数据源</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../robot_tasks/navigation_slam/">任务3 - 导航与路径规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../robot_tasks/policy_learning/">任务4 - 端到端策略网络</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../robot_tasks/system_integration/">任务5 - 系统集成</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pcl_recorder/">点云地图创建</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_lidar_pointcloud_segmentation/">激光雷达点云语义分割</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../turtlebot3_lidar_avoid/">TurtleBot3 激光雷达自主避障（ROS 2）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_dynamic_obstacle_ttc/">ROS2 动态障碍跟踪与 TTC 预警</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mbot_lidar_avoid/">Mbot 雷达避障（ROS 1 Noetic）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pix2cmd_end2end_driving/">端到端驾驶（图像到控制指令）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_diff_drive_slip_compensation/">MuJoCo 差速小车轮滑感知与轨迹补偿</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../drivetrain_torsion_state_feedback/">双惯量传动扭振状态反馈极点配置</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_diff_drive_go_to_goal/">MuJoCo 差速小车到达目标点（go-to-goal）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_obstacle_avoidance/">MuJoCo 差速小车射线绕行避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../diff_drive_maze/">MuJoCo 差速小车走迷宫</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_car_avoidance/">MuJoCo 地面小车射线感知与分级减速避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_car_nn_avoidance/">MuJoCo 地面小车神经网络端到端避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_balance_car/">MuJoCo 两轮自平衡小车</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_motor_thermal_model/">MuJoCo 差速小车电机温升模型</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_car_rollover_guard/">MuJoCo 地面差速小车侧倾/翻车风险预测与主动限速</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_motor_thermal_guard/">ROS 2 电机温度保护节点</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_car_drive_fault/">MuJoCo 地面差速小车单侧驱动失效检测与差速补偿</a>
+</li>
+<li class="toctree-l1 current"><a class="reference internal current">MuJoCo 四轮差速车自动泊车</a>
+<ul class="current">
+<li class="toctree-l2 current"><a class="reference internal current" href="#">实现文档（全模块代码）</a>
+<ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="#1">1. 模块概览</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#2">2. 目录结构</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#3">3. 环境与构建</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#4">4. 仿真基座</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#5-1">5. 任务①：键盘遥操</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#6-2">6. 任务②：感知 + 轨迹跟踪</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#7-3-neural-a">7. 任务③：建图 + Neural A*</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#8-4-cnn">8. 任务④：图像端到端 CNN</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#9">9. 节点与话题总表</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#10">10. 训练产物</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#11">11. 测试矩阵</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#12">12. 工具链</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#13">13. 已知限制</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#14">14. 当前范围</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#15">15. 文档与证据</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="overview/">模块总览</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01_physical_simulation_keyboard/">任务①物理仿真与键盘控制</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02_perception_trajectory_control/">任务②感知与给定轨迹控制</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="03_slam_navigation/">任务③建图与导航</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="04_end_to_end/">任务④图像端到端控制</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_offroad_suspension/">MuJoCo 四轮独立悬架越野小车仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../car_2d_target_tracker/">2D 小车目标追踪仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../formation_keeping/">多车编队保持仿真（pygame 2D）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../motor_thermal_scenario_evaluator/">电机热场景对比评价</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_nn_car_following/">神经网络自适应跟车(ACC)</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../gazebo_diff_drive_teleop/">Gazebo 差速小车键盘控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rl_mujoco_locomotion/">MuJoCo Locomotion 强化学习对比实验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_aeb_braking/">自动紧急制动（AEB）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../brake_load_transfer/">载重偏置下的制动距离与跑偏</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_bsd_blind_spot/">盲区监测（BSD）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_lane_departure_warning/">车道偏离预警（LDW）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_curve_speed_limit/">弯道自适应限速（CSL）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_red_light_warning/">闯红灯预警（RLW）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../weather_perception_benchmark/">恶劣雨雾天气下多传感器感知性能对比实验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../weather_adaptive_perception_replay/">雨雾天气下自适应感知降级策略的静态帧复现</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cruise_drag_energy_eval/">巡航风阻与能耗敏感性分析</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../intersection_conflict_timing_eval/">无信号路口冲突时序蒙特卡洛仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tire_slip_adhesion_eval/">轮胎滑移率-附着特性与最佳制动滑移率仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rl_algorithm_compare/">神经网络强化学习算法与网络结构对比（MuJoCo CartPole）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../steady_state_handling_eval/">车辆稳态操稳特性对比（不足/中性/过度转向）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_car_project/">基于Mujoco的键盘遥控小车</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../forklift_slam_nav/">MuJoCo 叉车同步建图与自主导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_forklift_pallet_docking/">MuJoCo 叉车相机引导的托盘接近与低速插入</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lateral_control_benchmark/">地面载具横向控制算法对比（纯跟踪/Stanley/LQR）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_mppi_neural_tracker/">MPPI 采样 MPC 与蒸馏网络的 8 字赛道跟踪对比</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_dwa_avoidance/">ROS2 差速机器人 A* 全局规划与 DWA 局部避障</a>
+</li>
+<li class="toctree-l1"><a class="" href="../ros2_dwa_benchmark.md">ROS2 DWA 局部规划器随机场景压力测试与舒适性评价</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_dwa_gazebo/">ROS2 A*+DWA 的 Gazebo 三维验证</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../uwb_baseline_geometry_eval/">UWB 多基站测距定位布站几何精度对比评测</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_motor_temperature_predictor/">电机温度时序预测与误差评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../turtlebot3_auto_nav/">TurtleBot3 自主导航与避障参数优化</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../turtlebot3_keyboard_teleop/">TurtleBot3 键盘遥控</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_turtlebot3_obstacle/">ROS2 TurtleBot3 激光雷达避障实验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ugv_visual_slam_nav/">视觉 SLAM 建图与自主导航（EKF-SLAM + 端到端对照）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dvs_event_motion_tracking/">DVS 事件相机背景活动抑制与运动目标跟踪</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../diff_drive_odom_calib/">差速机器人里程计标定与神经网络滑移补偿</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../diff_drive_powertrain_sizing/">差速底盘驱动系统选型核算</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../imu_allan_noise_identification/">IMU 噪声 Allan 方差辨识与倾角滤波整定</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../imu_road_anomaly_detection/">基于 IMU 的路面异常检测（坑洼 / 减速带 / 粗糙路面）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../balance_bot/">两轮自平衡机器人（倾角PD + 神经网络策略克隆）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../vehicle_esc_stability/">车辆 ESC 电子稳定控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../hill_start_assist/">差速 AGV 坡道起步辅助（防溜车）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cliff_brake/">悬崖边缘紧急制动仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mpc_path_tracking/">线性 MPC 路径跟踪与纯追踪对比</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pid_auto_tuning/">航向 PID 参数自整定与手工试凑对比</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mag_hard_soft_iron_calibration/">磁力计硬磁/软磁标定与倾角补偿航向</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../control_discretization/">连续控制器离散化四种方法对比</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lidar_autoencoder_repair/">基于 Autoencoder 的雷达数据修复与避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_auto_light/">地面载具灯光自动控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../traffic_sign_speed_control/">限速标志识别与神经网络限速控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_car_parking/">MuJoCo小车 倒车入库仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_parallel_parking/">MuJoCo侧方停车仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_dynamic_avoidance/">MuJoCo 动态障碍局部避障仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../trajectory_accuracy_eval/">轨迹/里程计精度评估（ATE/RPE）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rtk_ambiguity_resolution/">RTK 双差整周模糊度固定（LAMBDA）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lidar_mcl_localization/">基于 2D 激光雷达的蒙特卡洛定位（MCL）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_vehicle_dynamics_test/">地面载具动力性测试</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_multi_goal_nav/">MuJoCo小车多目标导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_traffic_light_stop/">MuJoCo 红绿灯启停小车仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_car_follow/">MuJoCo 小车跟车仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_slope_car/">MuJoCo 小车滑斜坡</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../train_ato_stop/">列车 ATO 自动运行与站台精确停车</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../train_consist_coupler/">多编组列车纵向动力学与车钩力</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_path_smoothing/">ROS2 A* 全局路径平滑（Catmull-Rom）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_platoon/">多车协同编队（CARLA）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_occupancy_mapping/">ROS2 2D 激光占据栅格建图</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../twist_to_control/">扭转控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../passive_walker/">无动力被动行走（轮辐式 Rimless Wheel）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../gap_nav_nn/">狭窄通道通行：激光雷达开口辨识与神经网络选口穿行</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_nn_perception_control_slam/">神经网络感知 / 控制 / SLAM 四任务仿真（CARLA）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_sensor_fusion/">多传感器融合跟踪（LiDAR+Radar+Camera+IMU）2D 合成仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lidar_camera_calibration/">相机-激光雷达外参标定</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../camera_imu_time_calibration/">相机-IMU 时间同步标定</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../carla_visual_lane_departure_warning/">前视相机车道偏离预警（视觉横向偏移与地图真值对照）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ultrasonic_rear_alert/">倒车雷达分级告警</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lane_change_feasibility/">换道可行性判定</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../odom_trace_recorder/">里程计轨迹记录</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../steering_actuator_lag/">转向执行器滞后</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../braking_distance_check/">刹车距离核算</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../semi_active_suspension/">半主动悬架车身姿态控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../gear_shift_policy/">换挡策略与闭环控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../trailer_kinematics/">牵引车挂车折刀判定</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../speed_profile_check/">速度曲线规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../turning_sweep_check/">转弯扫掠校验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../vehicle_gradeability_check/">爬坡能力与牵引力余量核算</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../vehicle_wading_check/">涉水深度与浮力裕度核算</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../trailer_jackknife_guard/">半挂车折叠风险与倒车限速保护</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../passability_check/">车辆几何通过性核算（接近角/离去角/纵向通过角）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../turtlebot3_relocalization/">高精度定位与重定位（AMCL 式粒子滤波）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cmd_vel_guard/">速度指令安全监督</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../diff_drive_corridor_centering/">差速小车双侧墙通道居中 PD 巡航仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../line_follower_car/">巡线小车仿真（色带中线 PD 跟踪）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../narrow_giveway_passing/">窄道会车让行仿真（避让龛规则）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../vru_conflict_risk_map/">VRU 冲突风险图</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../odom_health_monitor/">里程计健康监视</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../wheel_speed_observer/">轮速传感器 + 龙伯格观测器估计传动轴扭角</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tire_slip_curve/">轮胎滑移率-附着曲线</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rollover_margin/">横向载荷转移与侧翻裕度</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../drive_cycle_energy/">工况能耗与续航核算</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ride_comfort_transmissibility/">乘坐舒适性传递率</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lateral_stability_margin/">不足转向梯度与侧向稳定裕度</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../torque_vectoring_yaw_control/">四轮独立驱动扭矩矢量横摆控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_stuck_recovery/">ROS2 差速机器人卡死检测与自动脱困</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../heartbeat_watchdog/">上游心跳看门狗</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_ground_slam_nn_nav/">MuJoCo 地面无人车 SLAM 建图导航与神经网络控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ground_slope_estimation/">地面坡度估计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../estop_latch/">急停闩锁与人工复位</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../road_numpy_nn_slam/">城市道路地面载具二维动力学、激光 SLAM 与神经网络导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../idm_car_following/">智能驾驶员模型（IDM）跟车与车队减速波仿真</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">空域载具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_nn_perception_navigation/perception/">AirSim 无人机激光雷达感知与扫描校正</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_yaw_frame_validation/">无人机航向坐标变换与往返误差验证</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_range_denoising_mlp/">无人机测距序列轻量 MLP 去噪</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_box_geofence_guard/">无人机空间围栏与速度门控</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/mujoco_uav_rooftop_pv_coverage_survey/">MuJoCo 城市屋顶光伏覆盖率测量</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/mujoco_uav_rooftop_pv_coverage_survey_day2/">MuJoCo 屋顶光伏覆盖率测量第二天</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/winter_circle/">winter 场景无人机圆周飞行</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airsim_rl_planner_ros1/">AirSim ROS 1 Noetic PPO 联调</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../mujoco_drone_distance_stop/">无人机制动旧入口</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/mujoco_uav_range_neural_braking/">无人机测距制动与神经控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/mujoco_uav_braking_metrics/">无人机测距制动轨迹指标分析</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/mujoco_uav_range_sensor_quality/">无人机测距几何一致性检查</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/town10_facade_cruise_capture/">Town10立面自主巡航与图像采集</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/drone_lawnmower_survey/">AirSim 无人机弓字形区域勘测</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_powerline_inspection/">无人机输电线路双侧巡检航线预览</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/powerline_mission_preflight/">输电线路无人机巡检任务预检</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/town10_facade_defect_detection/">Town10幕墙图像病害识别</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airsim_obstacle_avoidance/">AirSim Unity 无人机曲线绕柱避障实验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airsim_height_aware_overfly/">AirSim Unity 无人机高度自适应越障实验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airsim_double_pillar_avoidance/">AirSim Unity 无人机双柱连续 S 形绕行实验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/mujoco_facade_capture/">MuJoCo无人机幕墙定距扫描</a>
+</li>
+<li class="toctree-l1"><a class="reference internal">无人机任务管理与安全状态机</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../air/uav_mission_safety_manager/overview/">模块概览</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/uav_mission_safety_manager/usage/">构建与运行</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/uav_mission_safety_manager/mission_action/">ROS 2 Action 任务接口</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/uav_mission_safety_manager/mission_recording/">任务日志与离线统计</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/uav_mission_safety_manager/airsim_validation/">AirSim 实测记录</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/landing_assessment/">无人机着陆阶段识别与接地载荷预测</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/air_ground_detection_benchmark/">高度与倾角检测评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/fixed_wing_sitl_preflight/">Fixed-wing SITL preflight</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/payload_mass_estimation/">无人机载荷质量估计</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_payload_balance_guard/">无人机载荷重心偏移与配平监测</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airlib_message_regression/">AirLib 传感器消息回归</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_gps_integrity_guard/">无人机 GPS 欺骗与定位完整性监测</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_energy_budget/">UAV mission energy budget</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airsim_multirotor_waypoint_nav/">AirSim 多旋翼航点飞行与到达误差评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_battery_health_guard/">无人机电芯健康与不平衡预警</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_motor_thrust_imbalance_monitor/">电机推力不对称监测与紧急降落触发</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/flight_pattern_recognition/">无人机飞行轨迹类型识别与 ROS2 自动任务日志</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_yaw_stabilize/">无人机航向角 PD 稳定控制与阶跃转向仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_depth_gate_racing_e2e/">深度图端到端穿越门竞速</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_neural_perception/">前视 CNN 行为克隆视觉导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_mujoco_depth_avoidance/">无人机深度相机神经网络避障（MuJoCo）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_grid_navigation/">MuJoCo 无人机栅格激光建图与路径重规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/telemetry_diagnostics/">无人机遥测异常检测与 ROS2 在线诊断</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/telemetry_imputation/">无人机遥测缺失重建</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_weather_risk/">低空多源气象扰动影响预测与风险分级</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/fire_detection_drone/">无人机火灾探测与自主巡检</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airsim_client_setup/">配置 AirSim 客户端环境并连接模拟器</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/setup_and_connect/">建立虚拟机和空域载具之间的连接</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_altitude_command_guard/">无人机目标高度限幅、变化率约束与超时保持</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_gnss_integrity_monitor/">无人机 GNSS 定位完整性监测与位置跳变失效保护</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_yaw_command_guard/">无人机偏航指令最短路径与角速度限幅</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_cg_trim_envelope/">多旋翼重心偏移配平与饱和包线核算</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_lidar_dqn_navigation/">无人机雷达DQN建图与端到端控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_lidar_dqn_navigation/policy_eval/">DQN 策略离线评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/ros_pkgs/">空域模拟器的 ROS 封装器</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/carlair_ros_bridge/">无人机与 ROS 的桥接模块</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_payload_cg_envelope/">无人机载荷重心包线检查</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airsim_ros2_bringup/">AirSim ROS 2 Humble 最小桥接</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airsim_ros2_gnss/">AirSim ROS 2 Humble GNSS 桥接</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airsim_ros2_magnetometer/">AirSim ROS 2 Humble 磁力计桥接</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/airsim_ros2_barometer/">AirSim ROS 2 Humble 气压计桥接</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_lidar_ground_filter/">无人机 LiDAR 地面/障碍分割</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_lidar_safety_corridor/">无人机激光雷达三维安全走廊与自适应高度避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_minimum_jerk_tracking/">无人机最小加加速度轨迹生成与跟踪</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_wind_estimation/">无人机空速/地速三角估风与可观测性</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_gimbal_stabilization/">无人机相机云台两轴稳定控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_prop_tip_mach/">旋翼桨尖马赫数与桨盘载荷</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_altitude_sensor_fusion/">无人机 IMU 与气压高度融合</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_l1_altitude_stabilization/">无人机 L1 自适应高度控制仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/rooftop_landing/">无人机屋顶降落</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/rooftop_landing_nn/">无人机屋顶降落（学习型落点选择）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_landing_monitor/">无人机降落过程监控（指令-运动一致性）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_moving_platform_landing/">移动平台（车/船）精准降落</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_keyboard_control/">无人机键盘控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_takeoff_hover_land/">无人机起飞—悬停—降落状态机</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_airsim_keyboard/">无人机 AirSim 键盘遥控（ROS 2 Humble）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_bc_bench/">无人机行为克隆模型对比基准（网络结构与数据增强）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_slam_nav/">无人机 SLAM 建图与导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_depth_mapping_nav/">无人机深度相机建图与自主导航（深度反投影 + A* + 纯追踪）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_vertical_ppo/">MuJoCo 四旋翼垂直通道 PPO 定高与抗扰控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_nn_perception_navigation/">无人机神经网络感知、导航与端到端控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_ppo_nav/">基于 PPO 的无人机导航避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_ppo_nav_local_test/">uav_ppo_nav 本地测试（pytest）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_hover_log_eval/">无人机定高日志误差与抗扰恢复时间评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_ppo_nav_node_test/">uav_ppo_nav 部署节点本地测试</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_hover_throttle/">四旋翼悬停油门求解（推力曲线/海拔/电压）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/drl_drone_path_planning/">基于深度强化学习的无人机最优路径查找</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_rl_benchmark/">强化学习对比实验（PPO/SAC/TD3）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_neural_residual_control/">神经残差动力学与学习式轨迹跟踪</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_terrain_follow_agl/">低空地形跟随：恒定离地高度保持与 DEM 前馈</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_route_cruise/">基于 PPO 的无人机固定路线巡航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_dqn_nav/">基于 DQN 的无人机导航避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_traffic_nav/">城市动态交通下的无人机避障（PPO + DAgger）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_experiments/">无人机ppo模块研究</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/drone_teleop/">无人机终端键盘遥控器</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_emergency_drop/">应急物资投送点选择与投放时机决策</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/drone_ros_teleop/">基于 ROS 消息解耦的无人机键盘遥控</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../airsim_drone_gimbal_teleop/">AirSim无人机键盘遥控与机载云台控制模块</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/flight_path_simulator/">预设航线飞行模拟器</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_gimbal_reacquisition/">无人机机载云台目标丢失重捕获与视轴误差评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_perception_confidence_guard/">无人机视觉感知置信度退化保护</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_emergency_landing_selector/">无人机应急着陆点安全评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_fault_emergency_landing/">无人机桨故障后的自主迫降（建图+神经评分+制导）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/state_prediction/">基于 GRU 的无人机飞行状态预测与 ROS2 在线误差分析</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/mujoco_abandoned_park_uav_visual_steering/">MuJoCo 失落公园无人机端到端视觉转向</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_link_outage_guard/">无人机通信链路退化保护与断联风险预测</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_ekf_state_estimation/">无人机 EKF 状态估计（IMU/GPS/气压计融合）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_mujoco_sim/">MuJoCo 四旋翼仿真与 ROS2 桥接底座</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_rotor_failure_env/">多旋翼单桨失效后的悬停可行域</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_actuator_fault_sim/">无人机执行器故障注入与控制退化观测</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_slung_load/">四旋翼吊挂负载防摆控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_rotor_fault_detector_nn/">无人机桨故障健康度估计（1D-CNN+GRU）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_fault_e2e_thrust_policy/">桨故障下的端到端推力策略（深度图+健康度）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_neural_fault_tolerant_control/">无人机桨故障下的神经容错控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_wind_aware_delivery/">四旋翼风扰下物资精准空投（MuJoCo）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_formation_flight/">无人机编队飞行</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_moving_target_follow/">移动地面目标的后方等距跟随</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_neural_safety_filter/">神经安全过滤器</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_control_authority_guard/">无人机控制权限饱和与积分饱和监测</a>
+</li>
+<li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/airsim_tutorial_pkgs/">低空载具的 ROS 示例教程</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/gesture_control_drone/">手势控制无人机</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../ap_cpp_overfomo/">AP-CPP 主动感知覆盖路径规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/rflysim_sitl_first_flight/">RflySim 单机起飞（补充实验）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/px4_mavros2_offboard/">PX4 SITL + MAVROS2 Offboard 起降与失效保护</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/survey_mission_planner/">无人机航测任务规划（GSD/重叠度/WPML）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_waypoint_preflight_validator/">无人机航点任务飞行前校验</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/waypoint_tracking/">无人机航点轨迹跟踪（PID 控制）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/quad_cascade_pid_hover_wind/">基于串级PID的四旋翼航点定点悬停与抗风扰仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/quad_cascade_pid_hover_wind/">基于串级PID的四旋翼航点定点悬停与抗风扰仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_neural_vio_slam/">神经视觉惯性里程计与三后端 SLAM 对比</a>
+</li>
+<li class="toctree-l1"><a class="reference internal">空域载具八叉树三维寻路</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../air/octree_uav_3d_pathfinding/overview/">背景与总体方案</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/octree_uav_3d_pathfinding/env_setup/">环境配置与前置准备</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/octree_uav_3d_pathfinding/flight_control/">AirSim 载具与位置控制</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/octree_uav_3d_pathfinding/occupancy_mapping/">点云转八叉树占用地图</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/octree_uav_3d_pathfinding/astar_planning/">八叉树上的 A* 全局寻路</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/octree_uav_3d_pathfinding/path_smoothing/">安全裕度与路径平滑</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/octree_uav_3d_pathfinding/path_following/">路径跟踪与闭环飞行</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/octree_uav_3d_pathfinding/ros2_nav2/">与 ROS 2 / Nav2 的对应关系</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal">YOLO 感知与无人机控制</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../air/openhutb_yolo_mlp_control/yolo_trajectory_control/">YOLO 感知与八字轨迹控制</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/openhutb_yolo_mlp_control/yolo_visual_centering/">YOLO 目标视觉伺服：居中与距离保持</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/openhutb_yolo_mlp_control/traffic_tracking/">Traffic Manager 车辆轨迹与 AirSim 跟随</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_spiral_search/spiral_search/">基于阿基米德螺旋的无人机自主搜索与目标定位</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/no_fly_zone_check/">禁飞区检测</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/multi_uav_airspace_monitor/">多无人机空域监测（多边形禁飞区与机间冲突）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_dynamic_geofence_guard/">无人机动态电子围栏预测预警</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/allocnet_teleop/">AllocNet 四旋翼避障规划与键盘遥操作</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_vertiport_queue/">低空起降场进离场排队与容量评估</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_semantic_mapping_nav/">语义分割建图与语义路径规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/drone_trajectory_logger/">状态识别与轨迹绘制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_camera_tracking/">无人机机载相机视觉目标跟踪</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/mujoco_warehouse_uav_collision_braking/">仓储通道测距与分级制动</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_gate_center_servo/">单门深度视觉伺服（门中心回归）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_vision_nn/">无人机视觉端到端控制（CNN 行为克隆）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/geofence/">基于 ROS 2 的禁飞区（电子围栏）动态检测与安全预警系统</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_depth_track_nn/">无人机深度相机轨迹跟踪（CNN 行为克隆）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/px4_ros2_opencv_tracking/">PX4+ROS2+OpenCV 视觉目标追踪</a>
+</li>
+<li class="toctree-l1"><a class="reference internal">基于神经网络的无人机感知—规划—控制避障</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/">首页</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/overview/">任务与方案</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/architecture/">系统架构</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/quickstart/">快速开始</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/install/">安装与依赖</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/simulator/">仿真器 CA-Sim</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/scenes/">四个实验场景</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/perception/">模块一 感知（深度图 → 占用栅格）</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/planning/">模块二 规划（神经启发式 A*）</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/control/">模块三 控制（模仿学习）</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/e2e/">模块四 端到端（深度图 → 速度）</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/protocol/">实验协议</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/results/">实验与结果</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/gifs/">演示动图与录制</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/ros1/">ROS 1 部署</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/ros2/">ROS 2 部署</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/vm/">真实环境验证（Ubuntu 虚拟机）</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/gazebo/">Gazebo 接入说明</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/reproduce/">复现全部结果</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/repo/">工程组织与提交规范</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../air/neural_ca_drone_submission/docs/faq/">常见问题</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_airsim_wind_rejection/">AirSim 无人机抗风扰补偿（MLP）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/mujoco_uav_moving_pad_landing/">MuJoCo 无人机移动平台着陆</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_airsim_depth_obstacle_avoidance/">AirSim 无人机深度避障（CNN 端到端控制）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/drone_charging_nest/">无人机自主充电/机巢仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_airsim_imu_velocity_estimator/">AirSim 无人机 IMU 速度估计（MLP）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_tiltrotor_transition_corridor/">倾转旋翼过渡走廊与倾转角调度</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_airsim_attitude_estimator/">AirSim 无人机 IMU 姿态估计（MLP）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/aerial_mujoco_slam_nn_nav/">四旋翼无人机 MuJoCo 建图导航与神经网络控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/quad_eso_hover/">四旋翼高度 PD + 扩张状态观测器（ESO/ADRC）抗扰控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../air/uav_numpy_nn_slam/">四旋翼无人机物理仿真、激光 SLAM 与禁飞区规避</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">水域载具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../water/HoloOcean/">水域载具 ROS2 接口</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/usv_docking_nn/">无人艇自主靠泊：激光雷达与神经网络末段对准</a>
+</li>
+<li class="toctree-l1"><a class="reference internal">环境搭建</a>
+<ul>
+<li class="toctree-l2"><a class="reference internal" href="../../water/HoloOcean-Windows-Setup/">HoloOcean Windows 本机环境搭建</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../water/WSL_HoloOcean2_ROS2/">WSL跑通HoloOcean2的ROS2示例方法</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../water/docker/">Docker 开发环境</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../water/docker_runtime/">HoloOcean ROS2 运行时容器</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/holoocean_examples/">水域载具示例</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/usv_colregs_avoidance/">USV 会遇局面判定与 COLREGs 避让</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_gazebo_sim/">水下ROV仿真键盘控制与摄像头目标追踪</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_physical_simulation/">水下机器人物理仿真与 6-DOF 键盘运动控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_handling_eval/">水下 ROV 六自由度手操与抗流能力评测仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_ballast_trim/">ROV 浮力-压载配平与初稳性核算</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_depth_hold/">ROV 深度保持 PID 控制与扰动恢复仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_thruster_allocation/">ROV 推进器配置矩阵与饱和感知推力分配</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_thruster_allocation_ros1/">ROV 六推进器推力分配（ROS 1/catkin）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_trajectory_tracking/">水下多传感器感知与 3D 轨迹跟踪控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_sonar_slam_navigation/">水下声呐 SLAM 占据栅格建图与自主避障导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/mujoco_rov_depth_control/">MuJoCo 水下 ROV 串级定深控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_end_to_end_nn/">水下机器人端到端深度神经网络视觉控制模型</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/mjc_rov_docking_nav/">水下 ROV 对接任务：声呐扫描 + CNN 标记检测 + 逼近导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_apriltag_cruise/">水下 ROV AprilTag 视觉定位与定点巡航仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_wreck_inspection/">水下 ROV 视觉引导的沉船结构巡检采样仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/mjc_rov_ppo_tracking/">手写 PPO 强化学习 ROV 轨迹跟踪与 PID 基线对比</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/mjc_rov_sonar_cnn/">侧扫声呐图像仿真与 CNN 海底目标分类</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/mjc_rov_current_teleop/">动态洋流 ROV 键盘遥操与 MLP 巡航控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_gazebo_sonar_cnn/">水下 ROV 声呐图像 CNN 目标分类（Gazebo 训练链路）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/mjc_rov_rl_compare/">同一 ROV 任务 PPO 与 SAC 强化学习算法对比</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/underwater_sonar_mapping/">水下声呐三维测深与 VFH 反应式避障</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/auv_end2end/">水下 AUV 矩形巡航与视觉双向避障仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_ekf_navigation/">水下多源融合组合导航 (EKF)</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/water_rov_path_planning/">基于热力图的洋流干扰下 ROV 自适应路径规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/UNav-sim_ue5/">水下机器人 Unreal Engine 5 仿真</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/water_vision_enhancement/">浑浊水体视觉增强与目标追踪（合成视频演示）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_pipeline_follow/">水下 ROV 海底管道往返巡检（视觉感知 + EKF-SLAM + 端到端）</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/usv_mujoco_nn/">水面无人艇：激光雷达建图与神经网络局部规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/usv_froude_scaling/">USV 弗劳德缩比换算与拖曳功率估算</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/usv_colreg_avoidance/">水面无人艇 COLREG 会遇避碰</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_sonar_filter/">声呐数据滤波初步验证</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_numpy_nn_slam/">水下机器人 MuJoCo 仿真、声呐 SLAM 与纯 NumPy 神经网络导航</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/rov_mujoco_slam_nn_nav/">ROV 水下机器人 MuJoCo 建图导航与神经网络控制</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/dave_underwater_sim/">DAVE 水下机器人仿真环境搭建与 REXROV/Oberon7 机械臂作业演示</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/ros2_usv_station_keeping/">欠驱动无人艇低速定点保持与横漂补偿</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/multi_agent_hunting/">多 AUV 协同围捕</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../water/usv_los_guidance/">水面无人艇（USV）视线（LOS）路径跟踪制导</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">路径规划与跟踪</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../motion_planning/rrt_path_planning/">RRT 采样式二维路径规划与平滑</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../motion_planning/trapezoidal_profile/">梯形与 S 曲线速度规划</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../motion_planning/stanley_tracking/">Stanley 前视路径跟踪（含曲率前馈）</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">经典控制</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../classical_control/cartpole_balance/">倒立摆平衡小车 (cart-pole, LQR)</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../classical_control/cartpole_swingup/">倒立摆能量摆起与 LQR 平衡</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../classical_control/sliding_mode_control/">滑模控制（SMC）：二阶系统的鲁棒轨迹跟踪</a>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">反应式导航与覆盖</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reactive_navigation/potential_field_avoidance/">人工势场（APF）：梯度下降式避障与局部极小逃逸</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../reactive_navigation/bug2_navigation/">Bug2 导航：不建图的完备导航与确定性不可达判据</a>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../reactive_navigation/boustrophedon_coverage/">牛耕式全覆盖：扫遍整个房间的最简方案</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="Mobile navigation menu" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../..">模拟器的 ROS 文档</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="Docs" class="icon icon-home" href="../.."></a></li>
+<li class="breadcrumb-item">地面载具</li>
+<li class="breadcrumb-item">MuJoCo 四轮差速车自动泊车</li>
+<li class="breadcrumb-item active">实现文档（全模块代码）</li>
+<li class="wy-breadcrumbs-aside">
+<a href="https://github.com/OpenHUTB/ros2/edit/master/docs/ground/mujoco_auto_parking.md"> 编辑页面</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div class="section" itemprop="articleBody">
+<div><h1 id="mujoco">MuJoCo 自动泊车模块实现文档</h1>
+<blockquote>
+<p>依据 <code>pr5-docs</code> 分支的真实代码（<code>src/ground/mujoco_auto_parking</code>：包内 19 个 <code>.py</code>、4 个训练脚本、9 个测试、4 个 launch、10 个模型文件）逐文件核对写成。
+面向对象：想读懂实现、想改代码、想复现结果的人。</p>
+</blockquote>
+<hr/>
+<h2 id="1">1. 模块概览</h2>
+<p>一个四轮差速车在 MuJoCo 里完成「键盘遥操 → 感知+轨迹跟踪 → 建图导航 → 端到端视觉控制」四级递进任务。四个任务共用同一套仿真基座与同一套纯 NumPy 神经网络栈，区别只在<strong>控制信号的来源</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>控制信号来源</th>
+<th>感知输入</th>
+<th>关键算法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 键盘遥操</td>
+<td>按键</td>
+<td>无</td>
+<td>差速运动学</td>
+</tr>
+<tr>
+<td>② 感知+轨迹跟踪</td>
+<td>MLP 回归</td>
+<td>LiDAR 120 束 / 32×24 图像</td>
+<td>纯跟踪 + 神经网络</td>
+</tr>
+<tr>
+<td>③ 建图导航</td>
+<td>MLP 跟随规划路径</td>
+<td>LiDAR 建图</td>
+<td>占据栅格 + Neural A*</td>
+</tr>
+<tr>
+<td>④ 图像端到端</td>
+<td>CNN 回归</td>
+<td>84×84 灰度图</td>
+<td>行为克隆</td>
+</tr>
+</tbody>
+</table>
+<p><strong>技术特征</strong></p>
+<ul>
+<li>无 PyTorch / TensorFlow / OpenCV 依赖，网络前向与反向传播全部手写（<code>nn_core.py</code> 提供 MLP + Adam，<code>end_to_end_networks.py</code> 提供卷积算子）。</li>
+<li>无 Gazebo、无 Nav2，SLAM 与规划都是自实现，代码可读性优先于工程完备性。</li>
+<li>每个任务都有「训练网络 vs 零权值」消融，用来证明控制量确实来自学习而不是硬编码。</li>
+</ul>
+<h2 id="2">2. 目录结构</h2>
+<div class="highlight"><pre><span></span><code>src/ground/mujoco_auto_parking/
+├── mujoco_auto_parking/          # Python 包（19 个 .py，含 __init__.py）
+│   ├── simulator.py              # MuJoCo 适配层
+│   ├── kinematics.py             # 差速运动学 + 指令看门狗
+│   ├── camera_sensor.py          # 离屏 RGB/深度渲染
+│   ├── lidar_sensor.py           # 射线投射 2D 雷达
+│   ├── nn_core.py                # NumpyMLP + Adam + npz 存取
+│   ├── keyboard_teleop_node.py   # 任务① 节点
+│   ├── parking_perception.py     # 任务② 感知网络（雷达/图像两套）
+│   ├── perception_node.py        # 任务② 感知节点
+│   ├── trajectory_control.py     # 任务② 控制网络 + 专家律
+│   ├── trajectory_control_node.py # 任务② 控制节点
+│   ├── occupancy_map.py          # 任务③ 占据栅格
+│   ├── neural_path_planner.py    # 任务③ A* / Neural A*
+│   ├── navigation.py             # 任务③ 编排层
+│   ├── navigation_node.py        # 任务③ 节点
+│   ├── end_to_end_networks.py    # 任务④ 卷积网络
+│   ├── end_to_end_node.py        # 任务④ 节点
+│   ├── simulation_node.py        # 仿真主节点
+│   └── resources.py              # 包内路径解析
+├── launch/                       # main / task2 / task3 / task4
+├── models/                       # MJCF 场景 + 训练好的 npz + 训练日志
+├── train/                        # 4 个训练脚本
+├── test/                         # 9 个测试
+├── tools/                        # GIF 录制、Word 导出、一键回归
+├── main.py / main.sh             # CLI 入口
+└── config/simulation.yaml        # 运行时参数
+</code></pre></div>
+<h2 id="3">3. 环境与构建</h2>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ubuntu</td>
+<td>22.04（本项目在 WSL2 中实测）</td>
+</tr>
+<tr>
+<td>ROS 2</td>
+<td>Humble</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.10</td>
+</tr>
+<tr>
+<td>MuJoCo</td>
+<td>3.12.0</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>&lt;仓库根目录&gt;<span class="w">                       </span><span class="c1"># 仓库根即 colcon 工作空间</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>mujoco_auto_parking<span class="w"> </span>--symlink-install
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+<span class="nb">cd</span><span class="w"> </span>src/ground/mujoco_auto_parking
+</code></pre></div>
+<p>运行依赖只有三个：<code>mujoco</code>、<code>numpy</code>、<code>PyYAML</code>（见 <code>requirements.txt</code>）。文档与工具链的依赖单独放在 <code>tools/requirements-docs.txt</code>。</p>
+<p><strong>WSL2 必读</strong>：MuJoCo 默认 GLFW 离屏上下文在 WSL 下可能崩，且崩溃是<strong>静默</strong>的——<code>CameraSensor._init_renderer</code> 会跳过渲染，<code>render_rgb</code> 返回全黑图。此时任务④的网络看到全 0 输入，输出退化为常量 <code>v=0.225</code>。脚本 <code>main.sh</code> 默认设 <code>MUJOCO_GL=osmesa</code>，桌面或 WSLg 环境可用 <code>--gui</code> 切回 <code>glfw</code>。</p>
+<h3 id="cli-mainpy">CLI 一览（<code>main.py</code>）</h3>
+<div class="highlight"><pre><span></span><code>--launch           任务①仿真 + 键盘
+--task2            任务②感知与轨迹控制
+--task3            任务③建图与导航
+--task4            任务④端到端控制
+--test             任务①测试
+--test-sensors     传感器测试
+--test-nn          任务②网络测试
+--test3            任务③测试
+--test4            任务④闭环 + 消融
+--eval-trajectory  轨迹跟踪评估
+--train            重训任务②控制网络
+--train-planning   训练 Neural A*
+--train-e2e        训练端到端 CNN
+--pytest           全部 pytest
+--check-model      检查 MJCF 对象
+--gui              切 glfw 渲染后端
+</code></pre></div>
+<h2 id="4">4. 仿真基座</h2>
+<h3 id="41">4.1 场景模型</h3>
+<p><code>models/parking_lot.xml</code> 定义场景，关键对象：</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>类型</th>
+<th>位置</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chassis</code></td>
+<td>body</td>
+<td><code>(-6, 0, 0.16)</code></td>
+<td>车体自由关节起点</td>
+</tr>
+<tr>
+<td><code>left_front</code> / <code>left_rear</code> / <code>right_front</code> / <code>right_rear</code></td>
+<td>actuator</td>
+<td><code>(±0.20, ±0.24, -0.08)</code></td>
+<td>四轮，控制量单位 rad/s</td>
+</tr>
+<tr>
+<td><code>front_camera</code></td>
+<td>camera</td>
+<td><code>(0.31, 0, 0.06)</code>，xyaxes <code>0 -1 0 / 0 0 1</code></td>
+<td>任务②④的视觉输入</td>
+</tr>
+<tr>
+<td><code>overview_camera</code></td>
+<td>camera</td>
+<td><code>(0, 0, 12)</code>，fovy 75</td>
+<td>俯视录制</td>
+</tr>
+<tr>
+<td><code>follow_camera</code></td>
+<td>camera</td>
+<td><code>(0, 0, 6)</code>，fovy 60</td>
+<td>跟随录制</td>
+</tr>
+<tr>
+<td><code>imu_site</code> / <code>lidar_site</code></td>
+<td>site</td>
+<td><code>(0,0,0.08)</code> / <code>(0,0,0.15)</code></td>
+<td>传感器安装点</td>
+</tr>
+<tr>
+<td><code>target_slot</code></td>
+<td>site</td>
+<td><code>(0.25, 3.75, 0.02)</code></td>
+<td>目标车位标记（绿色）</td>
+</tr>
+</tbody>
+</table>
+<p><code>models/diff_drive.xml</code> 是纯车体模型，供不需要场景的单元测试使用。</p>
+<h3 id="42-mujocosimulation">4.2 <code>MujocoSimulation</code>：仿真适配层</h3>
+<p>对外只暴露 6 个语义化方法，把 MJCF 的 id 查找、自由关节索引、执行器限幅全部封装掉：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apply_wheel_speeds(left, right)</code></td>
+<td>左轮 → 前左/后左，右轮 → 前右/后右；按 <code>actuator_ctrlrange</code> 逐轮裁剪</td>
+</tr>
+<tr>
+<td><code>step()</code></td>
+<td>推进一个物理步（<code>model.opt.timestep</code>）</td>
+</tr>
+<tr>
+<td><code>reset()</code></td>
+<td>恢复初始 qpos/qvel，ctrl 清零</td>
+</tr>
+<tr>
+<td><code>set_pose(x, y, yaw)</code></td>
+<td>瞬移车体，qvel 清零，用于测试与训练起点</td>
+</tr>
+<tr>
+<td><code>planar_state()</code></td>
+<td>读 <code>xpos</code>/<code>xquat</code> 得平面位姿，读局部速度得 v/ω</td>
+</tr>
+<tr>
+<td><code>chassis_quaternion()</code></td>
+<td>供 TF 发布</td>
+</tr>
+</tbody>
+</table>
+<p>两个设计细节值得注意：</p>
+<ol>
+<li><strong>平面状态用 <code>xpos</code>/<code>xquat</code> 而不是 qpos</strong>。qpos 是关节空间坐标，<code>xpos</code> 是全局位姿，四轮悬挂姿态变化不会污染平面状态。</li>
+<li><strong>速度取局部坐标系</strong>（<code>mj_objectVelocity(..., flg_local=1)</code>），<code>velocity[3]</code> 是沿车头方向线速度，<code>velocity[2]</code> 是 yaw 角速度。这样任务②④的特征与标签不依赖车头朝向，网络学到的量是无量纲的相对误差。</li>
+</ol>
+<h3 id="43-simulation_node">4.3 <code>simulation_node</code>：仿真主节点</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>代码默认</th>
+<th>yaml 实际</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model_file</code></td>
+<td><code>models/parking_lot.xml</code></td>
+<td>同</td>
+<td></td>
+</tr>
+<tr>
+<td><code>wheel_radius</code> / <code>track_width</code> / <code>max_wheel_speed</code></td>
+<td>0.08 / 0.48 / 8.0</td>
+<td>同</td>
+<td>与 <code>DriveGeometry</code> 一致</td>
+</tr>
+<tr>
+<td><code>command_timeout</code></td>
+<td>0.5</td>
+<td>同</td>
+<td>超时无指令则归零</td>
+</tr>
+<tr>
+<td><code>sim_rate</code></td>
+<td><strong>500.0</strong></td>
+<td><strong>200.0</strong></td>
+<td>yaml 覆盖，实际 200 Hz</td>
+</tr>
+<tr>
+<td><code>publish_rate</code></td>
+<td>50.0</td>
+<td>同</td>
+<td>状态发布频率</td>
+</tr>
+<tr>
+<td><code>sensor_publish_divider</code></td>
+<td>5</td>
+<td>同</td>
+<td>传感器每 5 个 tick 发一次 → <strong>10 Hz</strong></td>
+</tr>
+<tr>
+<td><code>camera_width/height</code></td>
+<td>320 / 240</td>
+<td>同</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lidar_beams</code> / <code>lidar_range</code></td>
+<td>120 / 8.0</td>
+<td>同</td>
+<td></td>
+</tr>
+<tr>
+<td><code>enable_camera</code> / <code>enable_depth</code></td>
+<td>True / True</td>
+<td>同</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>发布 <code>/odom</code>、<code>/clock</code>、<code>/tf</code>、<code>/camera/image_raw</code>、<code>/camera/depth</code>、<code>/scan</code>；订阅 <code>/cmd_vel</code>。</p>
+<p><code>sim_rate</code> 这一处代码默认值与 yaml 值不同，容易被误读：<strong>看 yaml 的那份，实际跑的是 200 Hz</strong>。</p>
+<h3 id="44">4.4 传感器</h3>
+<p><strong><code>Lidar2D</code></strong> — 不用 MuJoCo 自带 raycast，自己对 120 条射线做几何求交：</p>
+<div class="highlight"><pre><span></span><code>num_beams 120，fov 360°，min_range 0.12 m，max_range 8.0 m
+sensor_offset (0, 0, 0.15)，noise_std 0（默认无噪声）
+</code></pre></div>
+<p>360° 覆盖、无噪声是刻意选择：任务②③要验证「网络能不能从几何里学到位姿」，加噪声会把误差来源混在一起。</p>
+<p><strong><code>CameraSensor</code></strong> — 包装 <code>mujoco.Renderer</code>，提供 <code>render_rgb()</code> / <code>render_depth()</code> / <code>create_image_msg()</code>。渲染初始化失败时不抛异常，而是降级成占位图（全黑 RGB、满量程深度），保证上层逻辑不因渲染环境缺失而中断。</p>
+<h3 id="45">4.5 运动学与指令看门狗</h3>
+<p><code>DriveGeometry.wheel_speeds(v, ω)</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">left</span>  <span class="o">=</span> <span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">track_width</span> <span class="o">*</span> <span class="n">ω</span><span class="p">)</span> <span class="o">/</span> <span class="n">wheel_radius</span>
+<span class="n">right</span> <span class="o">=</span> <span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">track_width</span> <span class="o">*</span> <span class="n">ω</span><span class="p">)</span> <span class="o">/</span> <span class="n">wheel_radius</span>
+<span class="c1"># 若峰值超过 max_wheel_speed，按比例缩放两轮</span>
+</code></pre></div>
+<p>限幅用<strong>等比缩放</strong>而不是逐轮裁剪——逐轮裁剪会改变左右轮速比，等于偷偷改掉转弯半径；等比缩放保持转向几何不变，只是整体减速。这是差速车限幅的正确做法。</p>
+<p><code>CommandWatchdog(timeout=0.5)</code>：记录最后一次有效指令的时间戳，超时后 <code>current()</code> 返回 <code>(0, 0)</code>。作用是话题断流时车不会带着最后一帧指令一直跑。</p>
+<h2 id="5-1">5. 任务①：键盘遥操</h2>
+<p><code>keyboard_teleop_node.py</code>，节点名 <code>keyboard_teleop_node</code>。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>linear_speed</code></td>
+<td>0.35 m/s</td>
+</tr>
+<tr>
+<td><code>angular_speed</code></td>
+<td>0.9 rad/s</td>
+</tr>
+<tr>
+<td><code>publish_rate</code></td>
+<td>20 Hz</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>按键</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W / ↑</td>
+<td>前进</td>
+</tr>
+<tr>
+<td>S / ↓</td>
+<td>后退</td>
+</tr>
+<tr>
+<td>A / ←</td>
+<td>左转</td>
+</tr>
+<tr>
+<td>D / →</td>
+<td>右转</td>
+</tr>
+<tr>
+<td>空格 / 0</td>
+<td>急停</td>
+</tr>
+<tr>
+<td>Q / Esc</td>
+<td>退出</td>
+</tr>
+</tbody>
+</table>
+<p>按键映射 → 生成 <code>(v, ω)</code> → 发布 <code>/cmd_vel</code>（Twist，队列 10）。定时器 20 Hz 重发，保证 <code>command_timeout=0.5</code> 之内始终有指令；松开按键发零速度。</p>
+<p>键盘节点需要真实终端；由 launch 启动时如果没有 TTY，会只发布零速度，这种情况可以在另一个终端单独跑：</p>
+<div class="highlight"><pre><span></span><code>ros2<span class="w"> </span>run<span class="w"> </span>mujoco_auto_parking<span class="w"> </span>keyboard_teleop_node
+</code></pre></div>
+<p>不按键也可以直接发一帧速度验证链路：</p>
+<div class="highlight"><pre><span></span><code>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/cmd_vel<span class="w"> </span>geometry_msgs/msg/Twist<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"{linear: {x: 0.35}, angular: {z: 0.0}}"</span>
+</code></pre></div>
+<p>观察画面用 <code>rqt_image_view</code> 订阅 <code>/camera/image_raw</code>。</p>
+<p>这一层的意义是提供<strong>人工可验证的基线</strong>：如果键盘都开不动，问题在仿真层而不在算法层。</p>
+<p><img alt="任务① 键盘遥控：车在停车场中前进" src="../../img/ground/mujoco_auto_parking/screenshots/task1_teleop.png"/></p>
+<blockquote>
+<p>动图见 <a href="../../img/ground/mujoco_auto_parking/task1_teleop.gif">task1_teleop.gif</a>（3.6 MB）。</p>
+</blockquote>
+<h2 id="6-2">6. 任务②：感知 + 轨迹跟踪</h2>
+<p>链路上有两条独立网络，串起来构成「看图/看雷达 → 输出速度」。</p>
+<h3 id="61-lidar">6.1 感知网络：从 LiDAR 回归车位相对位姿</h3>
+<div class="highlight"><pre><span></span><code>PERCEPTION_SIZES = (120, 64, 64, 4)
+输入   120 束归一化距离（r / 8.0，NaN→8.0，逐束裁剪到 [0, 8]）
+输出   [dx/5, dy/5, sin(dθ), cos(dθ)]，tanh
+解码   dx = out0 * 5, dy = out1 * 5, dθ = atan2(out2, out3)
+</code></pre></div>
+<p>两个工程细节：</p>
+<ol>
+<li><strong>角度用 sin/cos 双分量编码</strong>。直接回归 <code>dθ</code> 会在 ±π 处出现数值跳变（-3.14 与 +3.14 相邻但损失巨大），sin/cos 编码让误差连续，<code>atan2</code> 解码天然处理绕圈。</li>
+<li><strong>输入重采样</strong>。<code>perception_features</code> 用 <code>np.interp</code> 把任意长度扫描重采样到固定的 120 束，雷达配置变了不用改网络。</li>
+</ol>
+<p>另有一套视觉感知 <code>ImagePerceptionNetwork</code>：<code>32×24×3 = 2304 → 128 → 64 → 4</code>，同一个解码头。<code>perception_node</code> 默认用视觉那套（<code>models/perception.npz</code>），发布 <code>/parking/perception</code>（Float64MultiArray），数据为 <code>[dx, dy, dθ, 1.0]</code>——第 4 位是代码里硬编码的 <code>1.0</code> 占位，<strong>不是</strong>网络输出的置信度，订阅方不要按置信度解释。</p>
+<h3 id="62">6.2 控制网络：从跟踪误差到速度</h3>
+<div class="highlight"><pre><span></span><code>CONTROL_SIZES = (5, 64, 64, 2)
+特征  [ex/1.0, ey/0.5, eψ/π, v/1.0, v_ref/0.6]      车体系误差 + 当前速度 + 参考速度
+输出  v = v_ref * (out0 + 1) / 2      裁剪到 [0, 1.1 * v_ref]
+      ω = 1.2 * out1                  裁剪到 ±1.2
+</code></pre></div>
+<p>特征全部无量纲化（除以各自的量程），使不同起点、不同参考速度下输入分布一致。</p>
+<p><strong>专家律</strong>（<code>expert_from_features</code>，训练标签的来源）：</p>
+<div class="highlight"><pre><span></span><code><span class="n">α</span> <span class="o">=</span> <span class="n">wrap</span><span class="p">(</span><span class="n">eψ</span> <span class="o">+</span> <span class="n">atan2</span><span class="p">(</span><span class="n">ey</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>                         <span class="c1"># 合成朝向前视误差</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">v_ref</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="mf">0.6</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="o">|</span><span class="n">eψ</span><span class="o">|</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>     <span class="c1"># 偏差越大越减速</span>
+<span class="n">ω</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">v</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">α</span><span class="p">)</span>                                   <span class="c1"># 纯跟踪律，前视距离 1.0 m</span>
+<span class="n">ω</span> <span class="o">=</span> <span class="n">clip</span><span class="p">(</span><span class="n">ω</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)</span>
+</code></pre></div>
+<p>这是「纯跟踪（pure pursuit）」的解析形式，不是神经网络——<strong>专家是规则，学生是网络</strong>，行为克隆的标准配置。</p>
+<h3 id="63">6.3 参考轨迹与评估</h3>
+<ul>
+<li><code>build_s_curve(length=4.0, amplitude=1.0, num_points=200)</code>：<code>y = sin(πs/L)</code> 的 S 形曲线，按起点位姿旋转平移。</li>
+<li><code>ReferenceTrajectory.lookahead(x, y, distance=0.8)</code>：先找最近点，再沿折线累积前进 0.8 m 得到前视目标点。</li>
+<li><code>evaluate_tracking(max_time=15.0)</code>：闭环跑 S 曲线，返回 RMSE、最大误差、航向 RMSE、是否到达。</li>
+</ul>
+<blockquote>
+<p>15 s 窗长是任务②的设定。恒定 0.225 m/s 跑满 15 s 只有 3.375 m，够不到 4.0 m 曲线末端，所以零权值判「未到达」。任务④的同类消融用 20 s，两表数字不可横向比较。</p>
+</blockquote>
+<h3 id="64">6.4 节点</h3>
+<p><code>trajectory_control_node</code> 参数：<code>trajectory='s_curve'</code>、<code>v_ref=0.45</code>、<code>control_rate=20.0</code>；订阅 <code>/odom</code>（用里程计当位姿），发布 <code>/cmd_vel</code>。</p>
+<h3 id="65">6.5 实测结果</h3>
+<p>环境：WSL Ubuntu 22.04 + ROS 2 Humble + MuJoCo 3.12（2026-10-18）。</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>视觉感知（80 个测试位姿）</td>
+<td>MAE dx 0.34 m、dy 0.20 m、dθ 0.05 rad</td>
+</tr>
+<tr>
+<td>视觉感知零权值消融</td>
+<td>dθ 误差 2.58 rad</td>
+</tr>
+<tr>
+<td>控制网络与几何专家</td>
+<td>相关系数 v 0.9989、ω 0.9995</td>
+</tr>
+<tr>
+<td>闭环 S 曲线（训练网络）</td>
+<td>RMSE 0.359 m，到达终点</td>
+</tr>
+<tr>
+<td>闭环 S 曲线（零权值）</td>
+<td>RMSE 0.704 m，未到达</td>
+</tr>
+</tbody>
+</table>
+<p>启动：<code>./main.sh --task2</code>；训练 <code>./main.sh --train</code>；测试 <code>--test-sensors</code>、<code>--test-nn</code>、<code>--eval-trajectory</code>。</p>
+<p><img alt="任务② 神经网络沿 S 曲线行驶" src="../../img/ground/mujoco_auto_parking/screenshots/task2_s_curve.png"/></p>
+<blockquote>
+<p>动图见 <a href="../../img/ground/mujoco_auto_parking/task2_s_curve.gif">task2_s_curve.gif</a>（1.8 MB）。</p>
+</blockquote>
+<h2 id="7-3-neural-a">7. 任务③：建图 + Neural A*</h2>
+<h3 id="71">7.1 占据栅格</h3>
+<div class="highlight"><pre><span></span><code>尺寸    200 × 200，分辨率 0.1 m，原点 (-10, -10)  →  覆盖 20 × 20 m
+更新    每条射线用 Bresenham 取格子
+        末端之前：log-odds += free_log_odds (-0.4)
+        命中末端：log-odds += occupied_log_odds (+0.85)
+        整体裁剪到 clamp 区间
+</code></pre></div>
+<p>命中格子加到 +0.85、扫过格子减 0.4，这个不对称设计让障碍格需要<strong>多次命中</strong>才稳定为占据，而空闲格一次扫过就是空闲——对应「漏检比误检更危险」的保守倾向。未探索区域在 <code>to_occupancy_grid(unknown_as_free=True)</code> 下按空闲处理，否则起点附近未扫到的格子会把 A* 堵死。</p>
+<h3 id="72-a-neural-a">7.2 基线 A<em> 与 Neural A</em></h3>
+<p><code>BaselineAStarPlanner(resolution=0.1, clearance_m=0.35)</code>：8 邻域（直行 1.0、斜行 1.414），先做障碍膨胀（<code>clearance_cells = ceil(clearance/resolution)</code>），再用「视线检查」做路径平滑（<code>_smooth_path</code> 逐点尝试直连，<code>_line_of_sight</code> 判断）。</p>
+<p><code>NeuralAStarPlanner</code> 在其上增加一个<strong>神经引导场 Φ(x,y) ∈ [0,1]</strong>：</p>
+<div class="highlight"><pre><span></span><code>特征 13 维（起点、终点相对位置 + 障碍膨胀图局部统计）
+网络 13 → 64 → 32 → 1，隐藏 tanh，输出 sigmoid
+用法 f = g + λ * (-Φ)         λ = 0.35
+硬约束 Φ[障碍] = 0            不依赖网络精度，安全层由代码保证
+</code></pre></div>
+<p>设计要点：</p>
+<ol>
+<li><strong>引导场只影响搜索顺序，不改变可行性</strong>。障碍格被代码强制置 0，即使网络输出错误，A* 仍然不会穿墙。</li>
+<li><strong>有解析回退</strong>。<code>planner_weights.npz</code> 缺失时退化为椭圆走廊先验（<code>analytic_guidance</code>），功能不中断，只是启发式变弱。</li>
+<li><strong>提前终止</strong>：扩展点距目标 ≤1.5 格就收尾，末端精确性交给跟踪控制器，省掉最后几格的无意义扩展。</li>
+</ol>
+<p>训练脚本 <code>train_neural_astar.py</code>：60×60 栅格随机障碍，每个栅格采样 600 组起终点，监督目标是「到目标的最短路径距离场」。</p>
+<h3 id="73">7.3 编排层与节点</h3>
+<p><code>NavigationCore</code> 把三件事串起来：<code>update_map</code>（雷达→栅格）→ <code>plan</code>（Neural A* → 折线 → 参考轨迹）→ <code>control</code>（复用任务②的控制网络跟随）。</p>
+<p><code>navigation_node</code> 参数：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>planner_weights</code></td>
+<td><code>models/planner.npz</code></td>
+</tr>
+<tr>
+<td><code>controller_weights</code></td>
+<td><code>models/trajectory.npz</code></td>
+</tr>
+<tr>
+<td><code>goal</code></td>
+<td><code>'0.25,1.2'</code></td>
+</tr>
+<tr>
+<td><code>replan_period</code></td>
+<td>1.0 s</td>
+</tr>
+<tr>
+<td><code>control_rate</code></td>
+<td>20.0 Hz</td>
+</tr>
+<tr>
+<td><code>map_publish_period</code></td>
+<td>1.0 s</td>
+</tr>
+</tbody>
+</table>
+<p>订阅 <code>/odom</code>、<code>/scan</code>；发布 <code>/cmd_vel</code>、<code>/map</code>（OccupancyGrid）、<code>/global_path</code>（Path）。</p>
+<p>注意 <code>goal</code> 与 <code>target_slot</code> 不同：<code>target_slot</code> 在 <code>(0.25, 3.75)</code>，<code>goal</code> 默认是 <code>(0.25, 1.2)</code>——导航目标是车位前方的接近点，不是车位本身。</p>
+<h3 id="74">7.4 实测结果</h3>
+<p>环境同上（2026-10-18）。</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上/下两个车位入口目标</td>
+<td>均在约 14.3 s 到达，终点误差约 0.34 m</td>
+</tr>
+<tr>
+<td>建图覆盖率</td>
+<td>约 55%</td>
+</tr>
+<tr>
+<td>Neural A* 单次规划</td>
+<td>约 300 ms，展开节点约 420</td>
+</tr>
+<tr>
+<td>引导场训练验证</td>
+<td>相关系数 0.99993</td>
+</tr>
+</tbody>
+</table>
+<p>启动：<code>./main.sh --task3</code>，或 <code>ros2 launch mujoco_auto_parking task3.launch.py goal:=0.25,-1.2</code> 指定上/下排车位入口；训练引导网络 <code>--train-planning</code>；测试 <code>--test3</code>。</p>
+<p><img alt="任务③ 建图并规划到目标车位" src="../../img/ground/mujoco_auto_parking/screenshots/task3_navigation.png"/></p>
+<blockquote>
+<p>动图见 <a href="../../img/ground/mujoco_auto_parking/task3_navigation.gif">task3_navigation.gif</a>（2.3 MB）。</p>
+</blockquote>
+<h2 id="8-4-cnn">8. 任务④：图像端到端 CNN</h2>
+<h3 id="81">8.1 网络</h3>
+<div class="highlight"><pre><span></span><code>输入   84×84 灰度（0.299/0.587/0.114 加权，最近邻缩放到 84）
+conv1  8 个 5×5，stride 2   → 8×40×40
+conv2  16 个 3×3，stride 2  → 16×19×19
+pool   2×2 平均池化          → 16×9×9 = 1296
+fc1    1296 → 64，ReLU
+fc2    64 → 2，tanh
+参数   84,514（权值文件另存 img_mean / img_std）
+</code></pre></div>
+<p>卷积用 <code>im2col</code> 展开成矩阵乘，反向用 <code>col2im</code> 散射累加；池化反向把梯度<strong>均分</strong>回 4 个格。输出层用小初始化（<code>normal(0, 0.01)</code>）而不是 He，避免 tanh 初始饱和导致 <code>1 - out² ≈ 0</code>、梯度消失。</p>
+<p>动作解码：</p>
+<div class="highlight"><pre><span></span><code>v  = clip(0.45 * (out0 + 1) / 2, 0, 0.45)
+ω  = clip(1.2 * out1, -1.2, 1.2)
+</code></pre></div>
+<h3 id="82">8.2 训练</h3>
+<p>专家是任务②的控制网络，沿 S 曲线在 5 个起点采集，每 0.02 s 控制周期存一帧（每 2 周期取 1 帧），共 1,571 张。标签按上面解码公式反解：<code>v_label = 2v/0.45 - 1</code>、<code>ω_label = ω/1.2</code>。</p>
+<p>25 epoch、batch 32、lr 1e-3、Adam、验证集 20%。训练损失从 0.0358 降到 0.000307，验证 0.000471，最近 200 样本相关系数 v=0.9978、ω=0.9994。</p>
+<h3 id="83">8.3 节点</h3>
+<p><code>end_to_end_node</code> 只订阅 <code>/camera/image_raw</code>、只发布 <code>/cmd_vel</code>，<strong>不读里程计、不读雷达</strong>。参数：<code>weights_file</code>、<code>architecture</code>、<code>image_topic</code>、<code>nominal_speed</code>。</p>
+<p>图像解码两个坑（<code>_on_image</code> 里已处理）：</p>
+<ol>
+<li><code>message.step</code> 可能大于 <code>width*3</code>（行对齐填充），必须先用 <code>step</code> 重排再裁列，直接按 <code>width*3</code> reshape 会把图切歪。</li>
+<li><code>bgr8</code> 必须 <code>[..., ::-1]</code> 翻转，否则红蓝通道互换，模型看到的颜色和训练时不一致。</li>
+</ol>
+<p>闭环评估 <code>closed_loop(max_time=20.0)</code>：CNN RMSE 0.355 m、最大 0.549 m、单帧推理 1.9 ms；零权值 0.684 m / 1.001 m。</p>
+<p><img alt="任务④ CNN 只靠图像沿 S 曲线行驶" src="../../img/ground/mujoco_auto_parking/screenshots/task4_end_to_end.png"/></p>
+<blockquote>
+<p>动图见 <a href="../../img/ground/mujoco_auto_parking/task4_end_to_end.gif">task4_end_to_end.gif</a>（1.8 MB）。</p>
+</blockquote>
+<h2 id="9">9. 节点与话题总表</h2>
+<table>
+<thead>
+<tr>
+<th>节点（可执行名）</th>
+<th>订阅</th>
+<th>发布</th>
+<th>任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>simulation_node</code></td>
+<td><code>/cmd_vel</code></td>
+<td><code>/odom</code>、<code>/clock</code>、<code>/tf</code>、<code>/camera/image_raw</code>、<code>/camera/depth</code>、<code>/scan</code></td>
+<td>底座</td>
+</tr>
+<tr>
+<td><code>keyboard_teleop_node</code></td>
+<td>键盘（非 ROS）</td>
+<td><code>/cmd_vel</code></td>
+<td>①</td>
+</tr>
+<tr>
+<td><code>perception_node</code></td>
+<td><code>/camera/image_raw</code></td>
+<td><code>/parking/perception</code>（Float64MultiArray，<code>[dx, dy, dθ, 1.0]</code>）</td>
+<td>②</td>
+</tr>
+<tr>
+<td><code>trajectory_control_node</code></td>
+<td><code>/odom</code></td>
+<td><code>/cmd_vel</code></td>
+<td>②</td>
+</tr>
+<tr>
+<td><code>navigation_node</code></td>
+<td><code>/odom</code>、<code>/scan</code></td>
+<td><code>/cmd_vel</code>、<code>/map</code>、<code>/global_path</code></td>
+<td>③</td>
+</tr>
+<tr>
+<td><code>end_to_end_node</code></td>
+<td><code>/camera/image_raw</code></td>
+<td><code>/cmd_vel</code></td>
+<td>④</td>
+</tr>
+</tbody>
+</table>
+<p><strong>同一时刻只能有一个节点发布 <code>/cmd_vel</code></strong>。四个 launch 文件各自只起「仿真 + 一个控制节点」的组合，就是为了避免多源抢指令。</p>
+<h2 id="10">10. 训练产物</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>大小</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>models/perception.npz</code></td>
+<td>1.19 MB</td>
+<td>图像感知 2304-128-64-4</td>
+</tr>
+<tr>
+<td><code>models/trajectory.npz</code></td>
+<td>20 KB</td>
+<td>控制网络 5-64-64-2</td>
+</tr>
+<tr>
+<td><code>models/planner.npz</code></td>
+<td>13 KB</td>
+<td>Neural A* 引导场 13-64-32-1</td>
+</tr>
+<tr>
+<td><code>models/e2e_small_cnn_bc.npz</code></td>
+<td>333 KB</td>
+<td>端到端 CNN + img_mean/img_std</td>
+</tr>
+<tr>
+<td><code>*_training.csv</code></td>
+<td>0.5~3.6 KB</td>
+<td>逐 epoch 训练/验证损失</td>
+</tr>
+</tbody>
+</table>
+<p>权值与 <code>img_mean</code>/<code>img_std</code> 必须同文件保存：推理时的归一化依赖训练集统计量，分开存会量纲错位。</p>
+<h2 id="11">11. 测试矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_kinematics.py</code></td>
+<td>差速换算、限幅等比、非法输入</td>
+</tr>
+<tr>
+<td><code>test_resources.py</code></td>
+<td>包内路径解析</td>
+</tr>
+<tr>
+<td><code>test_simulator_contract.py</code></td>
+<td>MJCF 对象存在性（body/joint/actuator/camera/site）</td>
+</tr>
+<tr>
+<td><code>test_sensors.py</code></td>
+<td>雷达角度覆盖、深度量程、图像消息字段</td>
+</tr>
+<tr>
+<td><code>test_sim_teleop.py</code></td>
+<td>模型对象、前进运动、原地转向、相机断言</td>
+</tr>
+<tr>
+<td><code>test_task2_nn.py</code></td>
+<td>感知编码/解码可逆、零权值、控制网络</td>
+</tr>
+<tr>
+<td><code>test_task3_nav.py</code></td>
+<td>栅格更新、A<em> 可行性、Neural A</em> 扩展节点数</td>
+</tr>
+<tr>
+<td><code>test_trajectory_tracking.py</code></td>
+<td>跟踪 RMSE 阈值、专家律</td>
+</tr>
+<tr>
+<td><code>test_task4_e2e.py</code></td>
+<td>闭环 RMSE / 到达 / 推理时延 / 零权值更差</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12">12. 工具链</h2>
+<div class="highlight"><pre><span></span><code>./main.sh<span class="w"> </span>--train-e2e<span class="w">        </span><span class="c1"># 采集 + 训练 + 落盘</span>
+./main.sh<span class="w"> </span>--test4<span class="w">            </span><span class="c1"># 闭环 + 消融</span>
+./main.sh<span class="w"> </span>--gui<span class="w"> </span>--launch<span class="w">     </span><span class="c1"># 桌面环境看渲染</span>
+tools/make_gifs.py<span class="w">           </span><span class="c1"># 录 4 个任务的 GIF</span>
+tools/export_word.py<span class="w">         </span><span class="c1"># 5 篇文档导出 Word（断言五个一级标题齐全）</span>
+tools/verify_all.sh<span class="w">          </span><span class="c1"># 一键回归</span>
+</code></pre></div>
+<h2 id="13">13. 已知限制</h2>
+<ol>
+<li><strong>行为克隆只覆盖 S 曲线</strong>，不是完整倒车入库策略。专家只在这条曲线上示范过，换路线要重新采集。</li>
+<li><strong>纯图像对光照/颜色/视角敏感</strong>，当前场景光照固定，换车漆或换天光需重训。</li>
+<li><strong>没有显式安全层</strong>：<code>/cmd_vel</code> 直接下发，实车部署需外挂最小距离/碰撞保护。</li>
+<li><strong>训练与部署分辨率不一致</strong>：任务④训练用 160×120、部署用 320×240，都缩到 84×84；形状对齐但高频细节不同，属于潜在分布偏移。</li>
+<li><strong><code>target_slot</code> 与 <code>goal</code> 不是同一个点</strong>：<code>(0.25, 3.75)</code> 是车位标记，<code>(0.25, 1.2)</code> 是导航接近点，改混了会导致导航提前停在车位外。</li>
+<li><strong>WSL 渲染静默降级</strong>：初始化失败不报错，只返回全黑图；任务④会退化到恒定输出，且日志里只有一条 WARN 容易漏看。</li>
+</ol>
+<h2 id="14">14. 当前范围</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR1</td>
+<td>任务①物理仿真、停车场场景、键盘控制、基础 ROS 接口</td>
+</tr>
+<tr>
+<td>PR2</td>
+<td>任务②相机/深度/激光雷达、视觉车位感知网络、给定 S 曲线跟踪、训练与零权值消融</td>
+</tr>
+<tr>
+<td>PR3</td>
+<td>任务③log-odds 占据栅格建图、Neural A* 规划、神经网络路径跟踪与导航闭环</td>
+</tr>
+<tr>
+<td>PR4</td>
+<td>任务④前视图像 → <code>[速度, 转向]</code> 端到端 CNN、训练/测试/ROS 封装与闭环消融</td>
+</tr>
+</tbody>
+</table>
+<h2 id="15">15. 文档与证据</h2>
+<p>单文件页只讲实现；四个任务的操作步骤与更多截图在分页里：</p>
+<ul>
+<li><a href="overview/">模块总览（课程作业视角）</a></li>
+<li><a href="01_physical_simulation_keyboard/">任务①：物理仿真与键盘控制</a></li>
+<li><a href="02_perception_trajectory_control/">任务②：感知与给定轨迹控制</a></li>
+<li><a href="03_slam_navigation/">任务③：建图与导航</a></li>
+<li><a href="04_end_to_end/">任务④：图像端到端控制</a></li>
+</ul>
+<p>证据与工具：</p>
+<ul>
+<li>实测证据：<a href="../../evidence/mujoco_auto_parking/">证据目录与回归日志</a>（4 个训练 CSV 与报告同目录）</li>
+<li>Word 报告：<a href="../../evidence/mujoco_auto_parking/mujoco_auto_parking_report.docx">mujoco_auto_parking_report.docx</a></li>
+<li>一键回归：<code>bash tools/verify_all.sh</code>（六个入口的退出码写入 <code>docs/evidence/mujoco_auto_parking/verification/summary.txt</code>，该目录由脚本运行时创建、未入库）</li>
+<li>GIF 录制：<code>python3 tools/make_gifs.py</code></li>
+<li>Word 导出：<code>pip install -r tools/requirements-docs.txt</code> 后运行 <code>python3 src/ground/mujoco_auto_parking/tools/export_word.py</code>（脚本会重新打开 docx 并断言五个一级标题都在）</li>
+</ul></div>
+</div>
+</div><footer>
+<div aria-label="Footer Navigation" class="rst-footer-buttons" role="navigation">
+<a class="btn btn-neutral float-left" href="../mujoco_car_drive_fault/" title="MuJoCo 地面差速小车单侧驱动失效检测与差速补偿"><span class="icon icon-circle-arrow-left"></span> 前一页</a>
+<a class="btn btn-neutral float-right" href="overview/" title="模块总览">后一页 <span class="icon icon-circle-arrow-right"></span></a>
+</div>
+<hr>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>OpenHUTB 版权所有 © 2026</p>
+</div>
+</hr></footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Versions" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a href="https://github.com/OpenHUTB/ros2" style="color: #fcfcfc">OpenHUTB</a>
+</span>
+<span><a href="../mujoco_car_drive_fault/" style="color: #fcfcfc">« 前一页</a></span>
+<span><a href="overview/" style="color: #fcfcfc">后一页 »</a></span>
+</span>
+</div>
+<script src="../../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "../..";</script>
+<script src="../../js/theme_extra.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+<script src="../../js/umlconvert.js"></script>
+<script src="../../search/main.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>
