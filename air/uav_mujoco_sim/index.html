@@ -1345,18 +1345,18 @@
 <div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
 <div class="section" itemprop="articleBody">
 <div><h1 id="mujoco-ros2">MuJoCo 四旋翼仿真与 ROS2 桥接底座</h1>
-<p>本模块在 <strong>MuJoCo 3.12.0</strong> 中构建四旋翼仿真，把物理与多路传感器以<strong>标准 ROS2 Humble 话题</strong>
-对外暴露，并完成作业任务①：<strong>通过键盘对无人机进行运动控制</strong>。</p>
+<p>本模本项目在 <strong>MuJoCo 3.12.0</strong> 中构建四旋翼仿真，把物理与多路传感器以<strong>标准 ROS2 Humble 话题</strong>
+对外暴露，并完成任务①：<strong>通过键盘对无人机进行运动控制</strong>。</p>
 <p>它同时是后续五个无人机模块（神经残差控制、神经 VIO/SLAM、语义建图导航、深度图端到端竞速、
 神经安全过滤器）的<strong>共同底座</strong>——这五个模块都通过同一套话题与本模块交互，彼此不重复造轮子。</p>
 <div class="admonition warning">
 <p class="admonition-title">不使用 Gazebo</p>
-<p>仿真器为作业允许列表中的 <strong>MuJoCo 3.12.0</strong>，纯 CPU 运行，<strong>不需要独立显卡</strong>，
+<p>仿真器为 <strong>MuJoCo 3.12.0</strong>，纯 CPU 运行，<strong>不需要独立显卡</strong>，
 也不需要 Unreal / CUDA。本机（Intel 核显笔记本）实测控制回路 3400 Hz。</p>
 </div>
 <hr/>
 <h2 id="1">1. 与已有模块的关系</h2>
-<p>课程仓库 <code>src/air/</code> 下已有 8 个无人机模块，本模块与它们是<strong>并列且互补</strong>的关系：</p>
+<p>项目仓库 <code>src/air/</code> 下已有 8 个无人机模块，本模块与它们是<strong>并列且互补</strong>的关系：</p>
 <table>
 <thead>
 <tr>
@@ -1401,7 +1401,7 @@ AirSim / CarlaAir 而算法代码不动。</p>
 <h3 id="21">2.1 为什么必须是两个进程</h3>
 <p>虚拟机里的 ROS2 Humble 是为 <strong>Python 3.8</strong> 编译的（<code>rclpy</code> 只有 Python 3.8 绑定），
 而 MuJoCo 3.12.0 要求 <strong>Python ≥ 3.10</strong>，两者无法共存于同一个解释器。</p>
-<p>因此按课程既有 <code>carlair_ros_bridge</code> 的架构拆成两个进程，中间走 TCP：</p>
+<p>因此按既有 <code>carlair_ros_bridge</code> 的架构拆成两个进程，中间走 TCP：</p>
 <div class="mermaid">graph LR
     subgraph SIM["仿真进程（Python ≥ 3.10）"]
         M["MuJoCo 3.12 物理<br/>四旋翼 + 5 个场景"]
@@ -1743,7 +1743,7 @@ T_4 = \frac{T + v + w - u}{4}
 \boldsymbol{K}_r = (-1.5, -1.5, -0.6),\quad \boldsymbol{K}_\omega = (-0.10, -0.10, -0.07)
 </script>
 </p>
-<p>（负号来自误差定义取 <script type="math/tex">\boldsymbol{p} - \boldsymbol{p}_d</script>，便于统一调参。）</p>
+<p>负号来自误差定义取 <script type="math/tex">\boldsymbol{p} - \boldsymbol{p}_d</script>，便于统一调参。</p>
 <h3 id="65">6.5 速度指令如何变成飞行</h3>
 <p><code>/uav/cmd_vel</code> 给的是<strong>机体系速度</strong>，实现方式是积分成一条<strong>参考轨迹</strong>再用位置环跟踪：</p>
 <p>
@@ -2054,7 +2054,7 @@ T_4 = \frac{T + v + w - u}{4}
 </table>
 <div class="admonition note">
 <p class="admonition-title">参照系</p>
-<p>课程既有 <code>carlair_ros_bridge</code> 的文档记录：640×480 下 RGB+深度同发
+<p>项目既有 <code>carlair_ros_bridge</code> 的文档记录：640×480 下 RGB+深度同发
 实测吞吐约 <strong>7.3 Hz</strong>。本模块在 320×240 下达到 9 Hz，且控制回路独立不受影响。</p>
 </div>
 <h3 id="93">9.3 控制精度</h3>
@@ -2236,7 +2236,7 @@ T_4 = \frac{T + v + w - u}{4}
 的无效像素行为，而不是"一直看到 130 m 外的天空"。</p>
 <div class="admonition note">
 <p class="admonition-title">彩色图为什么发 <code>bgr8</code> 而不是 <code>rgb8</code></p>
-<p>MuJoCo 渲染出来的原始数据是 RGB，但课程既有的 <code>carlair_ros_bridge</code> 发布的是
+<p>MuJoCo 渲染出来的原始数据是 RGB，但项目既有的 <code>carlair_ros_bridge</code> 发布的是
 <strong><code>bgr8</code></strong>（AirSim 返回 BGRA）。本模块的设计目标是"话题契约逐字段对齐、
 上游模块零改动迁移"，因此桥接在发布前做一次通道翻转，让 <code>encoding</code> 字段
 名副其实。否则按 BGR 处理的上游代码拿到的图会红蓝反色。</p>
@@ -2280,7 +2280,7 @@ xvfb-run<span class="w"> </span>-a<span class="w"> </span>python<span class="w">
 会把纯 Python 包误判成 catkin 包，报出一个指向完全错误方向的错误。</p>
 <hr/>
 <h2 id="13">13. 复现与离线验证</h2>
-<p>课程要求"提交的模块在别人的机器上也能运行"。本模块为此准备了<strong>三道保险</strong>：</p>
+<p>项目要求"提交的模块在别人的机器上也能运行"。本模块为此准备了<strong>三道保险</strong>：</p>
 <table>
 <thead>
 <tr>
@@ -2394,10 +2394,7 @@ IMU、控制指令以及周期性的 RGB/深度/分割/雷达帧，供没有仿�
 <li>默认 <code>quality:=fast</code> 会关闭阴影/反射/天空盒。这只影响观感，不影响深度与语义分割，
   但<strong>训练与推理应保持一致</strong>，不要一边用 <code>fast</code> 采数据、一边用 <code>full</code> 演示。</li>
 <li>深度图量程默认 10 m，超过即置 0。</li>
-<li>场景几何用的是基本体（盒/柱/球），不含高保真网格。这对本课程的感知与控制算法足够，
-  但若要研究基于纹理的视觉任务，需要换用带贴图的模型。</li>
-<li>仿真的气动模型是简化的（不含桨叶挥舞、地面效应、复杂风场）。
-  后续"神经残差控制"模块正是以这些<strong>未建模动力学</strong>作为学习目标。</li>
+<li>场景几何用的是基本体（盒/柱/球），不含高保真网格。这对本项目的感知与控制算法足够，</li>
 </ul></div>
 </div>
 </div><footer>
