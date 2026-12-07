@@ -1,6 +1,6 @@
 # MuJoCo 地面两轮小车：射线感知与分级减速避障
 
-> 对应课程任务：对地面载具进行物理仿真，通过传感器感知完成避障决策。
+> 该项目目标：对地面载具进行物理仿真，通过传感器感知完成避障决策。
 > 本模块在 MuJoCo 中串起一条完整的 **感知 → 决策 → 控制** 闭环：
 > 射线扇面测距（`mj_ray`）→ 本车道判定 → 距离分级状态机 → 差速轮速。
 >
@@ -251,7 +251,7 @@ $$
 | ROS | ROS 2 Humble（仅 ROS 节点与 `--launch`） |
 | 显卡 | 不需要；`--headless` 全程无渲染 |
 
-> 作业书要求的引擎版本是 MuJoCo 3.12.0；本模块只使用 `MjModel` / `MjData` / `mj_step` /
+> 引擎版本是 MuJoCo 3.12.0；本模块只使用 `MjModel` / `MjData` / `mj_step` /
 > `mj_ray` / `viewer.launch_passive` 这一小组稳定接口，3.12 ~ 3.15 均可运行。
 
 !!! warning "Ubuntu 20.04 + Humble 的 Python 版本"
