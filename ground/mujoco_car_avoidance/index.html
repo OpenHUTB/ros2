@@ -1300,7 +1300,7 @@
 <div class="section" itemprop="articleBody">
 <div><h1 id="mujoco">MuJoCo 地面两轮小车：射线感知与分级减速避障</h1>
 <blockquote>
-<p>对应课程任务：对地面载具进行物理仿真，通过传感器感知完成避障决策。
+<p>该项目目标：对地面载具进行物理仿真，通过传感器感知完成避障决策。
 本模块在 MuJoCo 中串起一条完整的 <strong>感知 → 决策 → 控制</strong> 闭环：
 射线扇面测距（<code>mj_ray</code>）→ 本车道判定 → 距离分级状态机 → 差速轮速。</p>
 <p>本模块<strong>不含神经网络</strong>，定位是后续"神经网络感知 / 控制"课题的规则基线与对照。</p>
@@ -1762,7 +1762,7 @@ XML 中给两个轮子设 <code>forcerange = ±8 N</code>，整车最大加速�
 </tbody>
 </table>
 <blockquote>
-<p>作业书要求的引擎版本是 MuJoCo 3.12.0；本模块只使用 <code>MjModel</code> / <code>MjData</code> / <code>mj_step</code> /
+<p>引擎版本是 MuJoCo 3.12.0；本模块只使用 <code>MjModel</code> / <code>MjData</code> / <code>mj_step</code> /
 <code>mj_ray</code> / <code>viewer.launch_passive</code> 这一小组稳定接口，3.12 ~ 3.15 均可运行。</p>
 </blockquote>
 <div class="admonition warning">
