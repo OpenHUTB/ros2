@@ -941,7 +941,7 @@
 </li>
 <li class="toctree-l1 current"><a class="reference internal current" href="#">神经安全过滤器</a>
 <ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="#1">1. 模块定位</a>
+<li class="toctree-l2"><a class="reference internal" href="#1">1. 项目定位</a>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#2">2. 架构</a>
 </li>
@@ -1270,14 +1270,12 @@
 </div>
 <div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
 <div class="section" itemprop="articleBody">
-<div><h1 id="_1">神经安全过滤器</h1>
+<div><h1 id="mujoco">基于 Mujoco 的无人机神经安全过滤器</h1>
 <p>对应作业任务（2）<strong>传感器感知</strong>与任务（3）<strong>导航控制</strong>。</p>
-<p>输入 360° 激光距离栅格与当前速度，输出修正后的速度指令。几何 CBF 层计算
-候选动作的 0.6 s 路径间距，神经网络用行为克隆学习该层；标称控制器不含避障。</p>
+<p>输入 360° 激光距离栅格与当前速度，输出修正后的速度指令。几何 CBF 层计算候选动作的 0.6 s 路径间距，神经网络用行为克隆学习该层；标称控制器不含避障。</p>
 <hr/>
-<h2 id="1">1. 模块定位</h2>
-<p>课程内的无人机项目都是"一个控制器/策略直接输出指令"，没有独立的指令级
-安全层：</p>
+<h2 id="1">1. 项目定位</h2>
+<p>一般无人机项目都是"一个控制器/策略直接输出指令"，没有独立的指令级。</p>
 <table>
 <thead>
 <tr>
