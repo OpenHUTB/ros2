@@ -30,6 +30,8 @@
 
 - 地形为规则台阶块体的简化高度场，未包含不规则起伏、松软地面与植被覆盖；神经网络权重按反馈结构预置，未做在线训练。
 - 本地开发环境为 Windows，未在 Ubuntu + ROS 实机上完成端到端联调；ROS 节点仅做接口封装，需在 ROS 环境中构建验证。
+- 控制器的横向转向只给固定航向目标，未把当前横向位置误差计入 `yaw_des`：默认居中场景不受影响，但初始横向偏 0.8 m 时会擦碰台阶，留作后续改进。
+- 6 帧时间轴拼图的阶段文字与场景、障碍矩形局部重叠，可读性一般，后续可加大面板或缩小绘图区重出。
 
 ## 测试环境与结果
 
@@ -221,7 +223,7 @@ docs/img/uav_depth_terrain_passability_nn_*.png
 
 | 参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `sim_rate` | 20.0 | 仿真控制频率 Hz |
+| `sim_rate` | 20.0 | 仿真控制频率 Hz，运行时可用 `ros2 launch uav_depth_terrain_passability_nn uav_depth_terrain_passability_nn.launch.py sim_rate:=10.0` 覆盖 |
 
 ## 与现有模块的区别
 
@@ -232,7 +234,7 @@ docs/img/uav_depth_terrain_passability_nn_*.png
 
 - [x] 已检查 Files changed 和冲突，无无关生成文件、重复内容或误删公共文件。
 - [x] 源码与教程按模块分别放在 src、docs，文件使用英文下划线命名。
-- [x] 模块提供 `main.py` 和 launch，依赖及安装路径正确，README 步骤已实际运行（离线仿真与单元测试已跑通）。
+- [x] 模块提供 `main.py` 和 launch，依赖及安装路径正确，README 步骤已实际运行（离线仿真与单元测试已跑通）；`setup.py` 的 `data_files` 已安装 `launch/*.launch.py`，`package.xml` 已声明 `python3-numpy`、`launch`、`launch_ros`，launch 通过 `LaunchConfiguration("sim_rate")` 透传参数。
 - [x] 新模块已添加首页和导航链接；已运行 `mkdocs serve --livereload` 检查相关页面。（本地未安装 mkdocs，未执行本地文档预览；导航与首页索引条目已写入 `mkdocs.yml` 与 `docs/index.md`。）
 - [x] 功能描述与验证证据一致；PNG 小于 3 MB，GIF 小于 5 MB。
 
