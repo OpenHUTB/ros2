@@ -369,6 +369,7 @@ ROS 2 Action 斐波那契数列计算示例：[chap2/fibonacci_action](./chap2/f
 
 
 ## 5. 空域载具 <span id='air_vehicle'></span>
+* [四旋翼刚体动力学键盘遥控仿真](./air/uav_rigidbody_keyboard_teleop.md) —— 6-DOF 刚体动力学、推力-力矩混合分配与高度/姿态 PD 稳定环，键盘遥控起飞、前飞与保持
 
 * [AirSim 无人机激光雷达感知与扫描校正](./air/uav_nn_perception_navigation/perception.md) —— 修正 ROS 扫描左右角度、末端采样角与多帧姿态补偿
 * [无人机航向坐标变换与往返误差验证](./air/uav_yaw_frame_validation/index.md)
