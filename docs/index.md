@@ -369,6 +369,7 @@ ROS 2 Action 斐波那契数列计算示例：[chap2/fibonacci_action](./chap2/f
 
 
 ## 5. 空域载具 <span id='air_vehicle'></span>
+* [深度相机地形可通行性神经网络评估](./air/uav_depth_terrain_passability_nn.md) —— 三扇区采样高度台阶坡度，两层 MLP 评估通行度并选择中央通道，闭环沿走廊前进
 
 * [AirSim 无人机激光雷达感知与扫描校正](./air/uav_nn_perception_navigation/perception.md) —— 修正 ROS 扫描左右角度、末端采样角与多帧姿态补偿
 * [无人机航向坐标变换与往返误差验证](./air/uav_yaw_frame_validation/index.md)
