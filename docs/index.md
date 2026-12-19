@@ -369,6 +369,7 @@ ROS 2 Action 斐波那契数列计算示例：[chap2/fibonacci_action](./chap2/f
 
 
 ## 5. 空域载具 <span id='air_vehicle'></span>
+* [多帧图像端到端策略](./air/uav_e2e_multiframe_image_policy.md) —— 连续三帧下视图堆叠输入，固定卷积提取质心偏差与梯度，两层 MLP 直接回归前飞与偏航，闭环跟随参考中心线
 
 * [AirSim 无人机激光雷达感知与扫描校正](./air/uav_nn_perception_navigation/perception.md) —— 修正 ROS 扫描左右角度、末端采样角与多帧姿态补偿
 * [无人机航向坐标变换与往返误差验证](./air/uav_yaw_frame_validation/index.md)
