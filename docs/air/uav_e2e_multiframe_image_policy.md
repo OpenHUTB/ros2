@@ -245,8 +245,10 @@ docs/img/uav_e2e_multiframe_image_policy_*.png
 - [x] 已检查 Files changed 和冲突，无无关生成文件、重复内容或误删公共文件。
 - [x] 源码与教程按模块分别放在 src、docs，文件使用英文下划线命名。
 - [x] 模块提供 `main.py` 和 launch，依赖及安装路径正确，README 步骤已实际运行：`colcon build --packages-select uav_e2e_multiframe_image_policy --symlink-install` 通过，`ros2 launch` 起节点、`/odom` 与 `/e2e_policy_cmd` 正常发布，`sim_rate:=10.0` 实测 10 Hz；离线仿真与 15 项单元测试已跑通。
-- [x] 新模块已添加首页和导航链接；已运行 `mkdocs serve --livereload` 检查相关页面，页面与本模块的 5 张配图均正常渲染。
+- [x] 新模块已添加首页和导航链接；已运行 `mkdocs serve --livereload` 检查相关页面，页面与本模块的 5 张配图均正常渲染；合并后页面随文档站部署到 `https://openhutb.github.io/ros2/`，本模块保留 5 张运行效果图（均小于 3 MB）。
 - [x] 功能描述与验证证据一致；PNG 小于 3 MB，GIF 小于 5 MB。
+- [x] ROS 依赖已在 `package.xml` 声明：`rclpy`、`nav_msgs`、`std_msgs`，以及 `python3-numpy`、`python3-pygame`（测试另声明 `python3-pytest`）。
+- [x] 已添加独立 CI 工作流 `.github/workflows/uav_e2e_multiframe_image_policy_tests.yml`：push/PR 命中本模块路径时在 Python 3.12 下运行 `python -m pytest test/ -q`，并在文档作业中执行 `mkdocs build`。
 - [x] 本轮只改文档与说明，未改任何 `.py` 源码；下视渲染的半像素光轴偏置与时间轴拼图排版两项非阻塞建议已在「已知限制」中量化记录，留待单独一轮连同截图重出。
 
 ## 大模型使用声明
