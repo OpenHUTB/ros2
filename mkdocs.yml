@@ -58,6 +58,7 @@ nav:
     - ROS 2 Action 斐波那契数列计算示例: 'chap2/fibonacci_action.md'
 - ROS 教程:
     - 1. 认识 ROS: 'chapter/chap1/chap1.md'
+    - 小海龟键盘遥控与 ROS 基础实验: 'chapter/chap1/turtlesim_teleop.md'
     - 2. ROS 基础 - ROS 基础:
         - 章节首页: './chapter/chap2.md'
         - ROS Noetic 多传感器话题时间同步: 'chap2/ros1_message_time_sync/index.md'
@@ -212,6 +213,7 @@ nav:
     - 交通信号灯识别与响应: './ground/carla_traffic_light.md'
     - RVIZ Carla 插件: './ground/rviz_plugin.md'
     - 定点停车: './ground/fixed_point_stop.md'
+    - 差速小车沿墙行驶: './ground/diff_drive_wall_following.md'
     - 网页远程遥控小车: './ground/web_remote_car.md'
     - 基于MuJoCo的AEB自动紧急制动仿真: './ground/mujoco_vehicle_aeb.md'
     - 打靶: './ground/mujoco_shooting.md'
@@ -250,6 +252,13 @@ nav:
     - MuJoCo 地面差速小车侧倾/翻车风险预测与主动限速: './ground/mujoco_car_rollover_guard.md'
     - ROS 2 电机温度保护节点: './ground/mujoco_motor_thermal_guard.md'
     - MuJoCo 地面差速小车单侧驱动失效检测与差速补偿: './ground/mujoco_car_drive_fault.md'
+    - MuJoCo 四轮差速车自动泊车:
+        - 实现文档（全模块代码）: './ground/mujoco_auto_parking.md'
+        - 模块总览: './ground/mujoco_auto_parking/overview.md'
+        - 任务①物理仿真与键盘控制: './ground/mujoco_auto_parking/01_physical_simulation_keyboard.md'
+        - 任务②感知与给定轨迹控制: './ground/mujoco_auto_parking/02_perception_trajectory_control.md'
+        - 任务③建图与导航: './ground/mujoco_auto_parking/03_slam_navigation.md'
+        - 任务④图像端到端控制: './ground/mujoco_auto_parking/04_end_to_end.md'
     - MuJoCo 四轮独立悬架越野小车仿真: './ground/mujoco_offroad_suspension.md'
     - 2D 小车目标追踪仿真: './ground/car_2d_target_tracker.md'
     - 多车编队保持仿真（pygame 2D）: './ground/formation_keeping.md'
@@ -361,6 +370,7 @@ nav:
     - 智能驾驶员模型（IDM）跟车与车队减速波仿真: './ground/idm_car_following.md'
 - 空域载具:
     - 深度相机地形可通行性神经网络评估: './air/uav_depth_terrain_passability_nn.md'
+    - AirSim 无人机激光雷达感知与扫描校正: './air/uav_nn_perception_navigation/perception.md'
     - 无人机航向坐标变换与往返误差验证: './air/uav_yaw_frame_validation/index.md'
     - 无人机测距序列轻量 MLP 去噪: './air/uav_range_denoising_mlp/index.md'
     - 无人机空间围栏与速度门控: './air/uav_box_geofence_guard/index.md'
@@ -443,6 +453,7 @@ nav:
     - 无人机 SLAM 建图与导航: './air/uav_slam_nav.md'
     - 无人机深度相机建图与自主导航（深度反投影 + A* + 纯追踪）: './air/uav_depth_mapping_nav.md'
     - MuJoCo 四旋翼垂直通道 PPO 定高与抗扰控制: './air/uav_vertical_ppo.md'
+    - 无人机神经网络感知、导航与端到端控制: './air/uav_nn_perception_navigation/index.md'
     - 基于 PPO 的无人机导航避障: './air/uav_ppo_nav.md'
     - uav_ppo_nav 本地测试（pytest）: './air/uav_ppo_nav_local_test.md'
     - 无人机定高日志误差与抗扰恢复时间评估: './air/uav_hover_log_eval.md'
@@ -569,6 +580,7 @@ nav:
     - ROV 浮力-压载配平与初稳性核算: './water/rov_ballast_trim.md'
     - ROV 深度保持 PID 控制与扰动恢复仿真: './water/rov_depth_hold.md'
     - ROV 推进器配置矩阵与饱和感知推力分配: './water/rov_thruster_allocation.md'
+    - ROV 六推进器推力分配（ROS 1/catkin）: './water/rov_thruster_allocation_ros1.md'
     - 水下多传感器感知与 3D 轨迹跟踪控制: './water/rov_trajectory_tracking.md'
     - 水下声呐 SLAM 占据栅格建图与自主避障导航: './water/rov_sonar_slam_navigation.md'
     - MuJoCo 水下 ROV 串级定深控制: './water/mujoco_rov_depth_control.md'
@@ -606,6 +618,7 @@ nav:
     - Stanley 前视路径跟踪（含曲率前馈）: 'motion_planning/stanley_tracking.md'
 - 经典控制:
     - 倒立摆平衡小车 (cart-pole, LQR): './classical_control/cartpole_balance.md'
+    - 倒立摆能量摆起与 LQR 平衡: './classical_control/cartpole_swingup.md'
     - 滑模控制（SMC）：二阶系统的鲁棒轨迹跟踪: './classical_control/sliding_mode_control.md'
 - 反应式导航与覆盖:
     - 人工势场（APF）：梯度下降式避障与局部极小逃逸: './reactive_navigation/potential_field_avoidance.md'

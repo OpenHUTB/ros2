@@ -172,7 +172,7 @@ $$
 
 纵向（油门/刹车）由上面的控制器负责，横向由两部分组成：
 
-1. **纯追踪（Pure Pursuit）**：取车道中心线上车辆前方 \(L\) 米处的路点作为追踪目标，
+1.**纯追踪（Pure Pursuit）**：取车道中心线上车辆前方 \(L\) 米处的路点作为追踪目标，
    按目标点与车头方向的夹角 \(\alpha\) 计算转向量：
 
 $$
@@ -180,7 +180,7 @@ $$
 L = \max\left(6,\ 8 + 0.35 v_e\right)
 $$
 
-2. **前车轨迹面包屑跟踪**：记录前车最近 1.2 s 的轨迹，自车朝"前车 1.2 s 前所在的位置"行驶。
+2.**前车轨迹面包屑跟踪**：记录前车最近 1.2 s 的轨迹，自车朝"前车 1.2 s 前所在的位置"行驶。
    这样前车在路口拐弯时自车会跟着拐，**从物理上避免跟丢**（实测初版在路口跟丢后车距被拉到 365 m）。
 
 ### 3.6 算法流程
@@ -212,7 +212,6 @@ flowchart TD
 2. 等待出现城市第三人称视角窗口，窗口标题含 `CARLA 0.9.16`。
 
 **预期现象**：窗口持续渲染（不是黑屏、不是白屏）。
-**截图**：`01_windows_carla_window.png`、`02_windows_ipconfig.png`。
 
 ![CARLA 服务端窗口](../img/ground/carla_nn_car_following/01_windows_carla_window.png)
 ![宿主机 IP 查询](../img/ground/carla_nn_car_following/02_windows_ipconfig.png)
@@ -263,7 +262,6 @@ done
 ```
 
 **如果不通**：Windows 防火墙放行 `CarlaUE4.exe`（「专用网络」与「公用网络」都要勾选）。
-**截图**：`03_vm_nc_success.png`。
 
 ![连通性测试](../img/ground/carla_nn_car_following/03_vm_nc_success.png)
 
@@ -284,7 +282,6 @@ python3 -c "import carla; print(carla.__version__)"
 > Python 3.8 装不上，这也是本模块选用 Ubuntu 22.04 + Humble 的原因之一。
 > **常见错误**：`ModuleNotFoundError: No module named 'carla'` —— 说明安装与运行用了不同解释器。
 
-**截图**：`04_pip_install_carla.png`。
 
 ![安装 CARLA Python 客户端](../img/ground/carla_nn_car_following/04_pip_install_carla.png)
 
@@ -310,7 +307,6 @@ action_tutorials_interfaces
 > 另外 `ros2 pkg list | head -3` 会因为管道提前关闭而打印 `BrokenPipeError` 并弹出崩溃上报窗口，
 > 这是正常现象，点「Don't send」关闭即可。
 
-**截图**：`05_ros2_pkg_list.png`。
 
 ![ROS 2 Humble 环境检查](../img/ground/carla_nn_car_following/05_ros2_pkg_list.png)
 
@@ -328,7 +324,6 @@ ros2 pkg executables carla_nn_car_following
 ```
 
 **预期输出**：`Summary: 1 package finished`，并列出 `carla_nn_car_following acc_scene_node`。
-**截图**：`06_colcon_build.png`。
 
 > **评审本 PR 时**：模块尚未合并进 `OpenHUTB/ros2` 的 master，请改为克隆 PR 所在分支
 > （例如 `git clone -b master https://github.com/Aogusilakui/ros2.git`），或在 PR 页面
@@ -352,7 +347,6 @@ python3 check_env.py --host 192.168.148.1 --town Town03
   ROS 2 Humble      ：PASS
 ```
 
-**截图**：`07_env_check_pass.png`。
 
 ![环境自检 4 行结论全部 PASS](../img/ground/carla_nn_car_following/07_env_check_pass.png)
 
@@ -468,7 +462,6 @@ ros2 topic echo /acc/state
 [仿真时间, 真实车距, 相对速度, 自车速度, 油门, 刹车, 跟车状态, 估计车距, 估计相对速度]   # 神经网络：9 个字段
 ```
 
-**截图**：`08_ros2_launch.png`、`09_topic_echo.png`。
 
 ![ros2 launch 启动节点](../img/ground/carla_nn_car_following/08_ros2_launch.png)
 ![ros2 topic echo 查看跟车状态](../img/ground/carla_nn_car_following/09_topic_echo.png)
@@ -507,25 +500,25 @@ cat data/eval_classic.csv
 | 感知 + 控制神经网络 | 4.06 | 13.31 | 3.34 | 7.23 |
 
 > **两个安全性指标必须分开看，不能由单一指标推断整体安全性**：
->
-> | 安全性指标 | 经典 ACC | 神经网络 | 含义 |
-> |---|---|---|---|
-> | 最小车距 | 11.66 m | **13.31 m** | 网络在"最近靠到多近"上更宽裕 |
-> | 最小 TTC | **5.50 s** | 3.34 s | 网络在"接近的相对速度"上更激进 |
->
-> 最小车距只反映"靠得多近"；TTC $= d/(-v_{rel})$ 还包含**接近速度**，是更接近碰撞风险的度量。
-> 本模块的结论是：神经网络控制器的**车距误差略大**（4.06 m vs 2.97 m，源自级联结构中感知误差的传递），
-> 且**跟车风格与基线不同**（更早留出距离余量，但接近时的相对速度更大）。
-> 因此**不能**用"最小车距更大"断言网络整体更安全；若要提升安全性，应把 TTC 约束显式加入控制目标
-> （例如加入安全监督层）。
->
-> 另：神经网络控制器的**感知估计误差**为车距平均误差约 0.9 m、最大 3.1 m（采样统计）。
->
-> **长时闭环的局限**（上表为 30 s 实验；`ros2 launch` 节点默认 60 s）：
-> 运行到 25 s 之后感知误差会明显增大——雷达长时间丢锁时航迹可能跳到远处杂波
-> （实测读数一度到 69 m，而真值仍为 25 m），估计误差达 −10 m 量级。
-> 同一工况下 60 s 节点运行的实测为：平均车距误差 6.70 m、最小车距 11.46 m、最小 TTC 5.00 s（无碰撞）。
-> **长时闭环稳定性与丢锁后的重捕获**是后续改进方向；本节表格的指标只代表 30 s 短时闭环。
+
+| 安全性指标 | 经典 ACC | 神经网络 | 含义 |
+|---|---|---|---|
+| 最小车距 | 11.66 m | **13.31 m** | 网络在"最近靠到多近"上更宽裕 |
+| 最小 TTC | **5.50 s** | 3.34 s | 网络在"接近的相对速度"上更激进 |
+
+最小车距只反映"靠得多近"；TTC $= d/(-v_{rel})$ 还包含**接近速度**，是更接近碰撞风险的度量。
+本模块的结论是：神经网络控制器的**车距误差略大**（4.06 m vs 2.97 m，源自级联结构中感知误差的传递），
+且**跟车风格与基线不同**（更早留出距离余量，但接近时的相对速度更大）。
+因此**不能**用"最小车距更大"断言网络整体更安全；若要提升安全性，应把 TTC 约束显式加入控制目标
+（例如加入安全监督层）。
+
+另：神经网络控制器的**感知估计误差**为车距平均误差约 0.9 m、最大 3.1 m（采样统计）。
+
+**长时闭环的局限**（上表为 30 s 实验；`ros2 launch` 节点默认 60 s）：
+运行到 25 s 之后感知误差会明显增大——雷达长时间丢锁时航迹可能跳到远处杂波
+（实测读数一度到 69 m，而真值仍为 25 m），估计误差达 −10 m 量级。
+同一工况下 60 s 节点运行的实测为：平均车距误差 6.70 m、最小车距 11.46 m、最小 TTC 5.00 s（无碰撞）。
+**长时闭环稳定性与丢锁后的重捕获**是后续改进方向；本节表格的指标只代表 30 s 短时闭环。
 
 ### 6.3 神经网络离线精度与数据质量（验证集）
 
@@ -721,7 +714,7 @@ print('车距 RMSE = %.3f m, 最大 %.3f m' % (np.sqrt((errs**2).mean()), abs(er
 
 ## 10. 参考
 
-1. CARLA 官方文档：<https://carla.readthedocs.io/>
+1. CARLA 官方文档：<https://openhutb.github.io/>
 2. 仓库内已有示例：[设置并连接到 Carla 模拟器](https://openhutb.github.io/ros2/set_up_and_connect_to_carla/)
 3. CARLA Python API 发行版（Python 3.10/3.11/3.12 wheel）：<https://pypi.org/project/carla/0.9.16/>
-4. 固定车头时距（CTH）ACC 模型：[CARLA 官方文档](https://carla.readthedocs.io/en/latest/adv_vehicle_physics/)（车头时距与期望车距的定义）
+4. 舒适车头时距（CTH）ACC 模型：[CARLA 官方文档](https://carla.readthedocs.io/en/latest/adv_vehicle_physics/)（舒适车头时距与期望车距的定义）
