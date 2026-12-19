@@ -22,7 +22,6 @@ setup(
     maintainer_email="799628765@qq.com",
     description="人工势场法导航 2D 仿真与位姿/轨迹发布节点",
     license="MIT",
-    tests_require=["pytest"],
     entry_points={
         "console_scripts": [
             f"{package_name} = {package_name}.main:main",

@@ -85,7 +85,7 @@ python -m pytest test/test_potential_field.py -q
 
 本地复跑：小车推进 400 步，第 401 次 `step()` 判定到达目标，终点距目标 5.85 px（到达容差 8.0 px），全程最小障碍间隙 33.18 px。本次场景未触发逃逸，局部极小点逃逸由对称障碍单测覆盖。
 
-尚未验证：本机无 ROS 2 环境，未执行 `colcon build --packages-select potential_field_navigation`，需要评审在 Ubuntu 22.04 + Humble 上确认安装路径与节点启动。
+ROS 2 侧：本机为 Windows、无 ROS 2 环境，未在本机执行 `colcon build --packages-select potential_field_navigation`；该项已由评审在 ROS 2 Humble 下复跑验证通过（构建、launch 与节点启动），本机离线演示与 10 项单测为本地复跑结果。
 
 ## 限制
 
@@ -93,6 +93,21 @@ python -m pytest test/test_potential_field.py -q
 - 斥力只在影响半径 55 像素内生效，参数偏保守，绕障时与障碍表面保留约 33 像素间隙，路径不是最优。
 - 局部极小点靠固定时长的切向偏置逃出，遇到复杂凹形区域不保证成功；失败时由 `MAX_STEPS` 兜底并标记 `timeout`。
 - 节点只发布位姿与轨迹，未发布 `tf`、不含控制器。
+
+## 与仓库其他人工势场模块的区别
+
+仓库里已有两个同样用到人工势场思想的模块（`reactive_navigation/potential_field_avoidance`，即已合并的 #1400；以及 `ground/apf_path_planning`），本模块与它们的区别如下：
+
+| 维度 | 本模块 `potential_field_navigation` | `reactive_navigation/potential_field_avoidance`（#1400） | `ground/apf_path_planning` |
+| --- | --- | --- | --- |
+| 栏目与定位 | 地面载具：面向入门的 2D 演示 | 反应式导航：离线规划与在线反应对照的规划实验 | 地面载具：路径规划实验 |
+| 障碍模型 | 已知圆形障碍（3 个） | 矩形障碍（如 20 m × 6 m 厚墙），解析梯度与数值差分逐点对照 | 圆形障碍 |
+| 坐标系与尺度 | 800 × 600 像素画布（`px_per_meter=100`，约 8 × 6 m），固定步长 | 50 m × 50 m 米制地图，步长随间隙自适应收缩 | 像素画布 |
+| 局部极小处理 | 停滞检测后叠加固定 90° 切向偏置并持续 70 帧 | 切向滑行逃逸，撞墙偏转重扫，滑出斥力影响半径后退出 | 随机抖动逃逸 |
+| 运行形态 | pygame 演示 + rclpy 节点仅发布位姿与轨迹（无 `tf`、无反馈闭环） | ROS 2 闭环（离线参考轨迹 + 里程计反馈跟踪） | pygame 可视化 |
+| 测试 | 10 项 pytest（本包 `test/`） | 60 项 unittest + 独立 CI workflow | 见该模块文档 |
+
+一句话：本模块是像素画布上的入门演示，局部极小点用固定时长的切向偏置逃出，节点只做位姿/轨迹发布；`potential_field_avoidance` 则是米制地图、解析梯度、接 ROS 2 闭环的反应式导航实验，两者互补而非重复。
 
 ## 声明
 
