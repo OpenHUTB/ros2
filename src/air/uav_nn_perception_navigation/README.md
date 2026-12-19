@@ -8,8 +8,10 @@
 | --- | --- | --- | --- |
 | 1 | 键盘遥控 | `main.py --mode teleop` | 终端按键控制无人机六个自由度 |
 | 2 | 激光雷达感知 + 神经网络控制 | `main.py --mode perception` | 点云障碍检测，神经网络输出速度指令 |
-| 3 | SLAM 建图 + 导航 | `main.py --mode slam` / `--mode nav` | 边飞边建图，基于地图规划路径 |
+| 3 | SLAM 建图 + 控制 | `roslaunch uav_nn_perception_navigation slam.launch` | 同步运行 gmapping 和目标控制 |
 | 4 | 端到端视觉控制 | `main.py --mode end2end` | 图像直接输入网络，输出控制指令 |
+
+`python3 scripts/main.py --mode slam` 使用默认参数启动相同的 `slam.launch`；指定 AirSim IP 或目标时请直接用 roslaunch。此分支没有独立 `nav_node.py`，不支持 `--mode nav`。随包雷达是前向 180°，无回波填最大量程并不代表安全。多帧点云仅使用各帧查询时估计位姿补偿，未进行逐点去畸变，快速运动时可能错位。`maps/uav_map.pgm` 是按本分支相同雷达与 gmapping 配置重新采集的样例；采集记录及限制见 `maps/evidence_20261111/README.md`。
 
 ## 运行环境
 
@@ -61,6 +63,20 @@ python3 -c "import struct; \
 # 键盘遥控（先启动 AirSim 仿真器）
 roslaunch uav_nn_perception_navigation teleop.launch airsim_ip:=<主机IP>
 ```
+
+单独启动激光雷达感知（不自动起飞）：
+
+```bash
+roslaunch uav_nn_perception_navigation scan.launch airsim_ip:=<主机IP>
+rostopic hz /uav/lidar/scan
+rostopic echo -n 1 /uav/lidar/scan
+```
+
+`scan_fov` 默认 180°，与随包 `settings.json` 的水平视场 -90°～+90° 一致。
+AirSim 的传感器 Z=-0.5（NED）对应 ROS `base_link → laser` 的 +0.5 m。
+多帧点云按每帧采样时的平移、完整姿态（roll、pitch、yaw）和雷达安装偏移转换到当前机体系；
+尚未实现单帧内逐点去畸变，快速运动时应减速并检查地图质量。
+未命中的角度填最大量程仅表示本次无回波，不能据此认定该方向安全。
 
 | 按键 | 动作 |
 | --- | --- |
